@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+  <script>
+  /* Always open at the top: ignore remembered scroll position and a leading #section in the link */
+  (function () {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    function toTop() { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); }
+    toTop();
+    window.addEventListener("DOMContentLoaded", toTop);
+    window.addEventListener("load", function () { toTop(); setTimeout(toTop, 150); });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) toTop(); });
+  })();
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Petite Pastry | Artisanal Patisserie & Baking Studio — Kota Kinabalu</title>
