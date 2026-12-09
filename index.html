@@ -78,12 +78,11 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-espresso/80">
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-espresso/80">
         <a href="#menu" data-i18n="nav_menu" class="hover:text-terracotta transition-colors">Menu & Cakes</a>
         <a href="#workshops" data-i18n="nav_workshops" class="hover:text-terracotta transition-colors">Workshops</a>
         <a href="#events" data-i18n="nav_events" class="hover:text-terracotta transition-colors">Event Enquiry</a>
-        <a href="#status-lookup" data-i18n="nav_status" class="hover:text-terracotta transition-colors">Check Status</a>
-        <a href="#visit" data-i18n="nav_visit" class="hover:text-terracotta transition-colors">Visit</a>
+        <a href="#visit" data-i18n="nav_visit" class="hover:text-terracotta transition-colors">Visit & Hours</a>
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-3">
@@ -304,41 +303,6 @@
             </button>
           </div>
         </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Transaction Status Checker Section -->
-  <section id="status-lookup" class="py-12 sm:py-16 bg-champagne/40 border-t border-espresso/10">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      <div class="p-6 sm:p-8 rounded-3xl bg-white border border-espresso/10 shadow-2xs space-y-4">
-        <div>
-          <span data-i18n="status_eyebrow" class="text-xs uppercase tracking-[0.2em] text-terracotta font-bold">Order & Payment Tracker</span>
-          <h2 data-i18n="status_title" class="font-serif-display text-2xl sm:text-3xl font-semibold text-espresso mt-1">
-            Check Transaction Status
-          </h2>
-          <p data-i18n="status_sub" class="text-xs sm:text-sm text-espresso/70 mt-1">
-            Enter a Transaction ID (e.g. <span class="font-mono font-semibold">PP-20261209-4821</span>) to verify payment, deposit balance & order status.
-          </p>
-        </div>
-
-        <form id="statusLookupForm" class="flex flex-col sm:flex-row gap-2.5">
-          <input
-            type="text"
-            id="lookupTxInput"
-            placeholder="PP-20261209-XXXX"
-            class="flex-1 px-4 py-2.5 rounded-xl bg-cream border border-espresso/15 font-mono text-sm focus:outline-none focus:border-terracotta"
-          />
-          <button
-            type="submit"
-            data-i18n="status_btn"
-            class="px-5 py-2.5 rounded-xl bg-espresso hover:bg-terracotta text-cream text-xs font-bold uppercase tracking-wider transition-colors"
-          >
-            Check Status
-          </button>
-        </form>
-
-        <div id="statusResultBox" class="hidden p-4 rounded-2xl bg-champagne/75 border border-espresso/10 text-xs space-y-2 fade-in"></div>
       </div>
     </div>
   </section>
@@ -567,7 +531,8 @@
         </div>
       </div>
 
-      <div id="drawerFooter" class="p-5 bg-champagne/90 border-t border-espresso/10 space-y-3 hidden">
+      <!-- Drawer Footer: Subtotal + Generate Receipt + WhatsApp Contact Link -->
+      <div id="drawerFooter" class="p-5 bg-champagne/90 border-t border-espresso/10 space-y-2.5 hidden">
         <div class="flex items-center justify-between text-sm">
           <span data-i18n="subtotal_label" class="font-medium text-espresso/75">Order Total</span>
           <span id="drawerTotal" class="font-serif-display text-xl font-bold text-espresso">RM 0.00</span>
@@ -581,6 +546,18 @@
         >
           <span id="completeOrderBtnText" data-i18n="btn_complete_paid">Generate Official Receipt</span>
         </button>
+
+        <!-- Direct WhatsApp Contact Link Under Generate Receipt -->
+        <p class="text-center text-[11px] text-espresso/70 pt-0.5">
+          <span data-i18n="any_question_text">Any questions?</span>
+          <a
+            href="https://wa.me/60178119592?text=Hi%20Petite%20Pastry%2C%20I%20have%20a%20question%20about%20my%20order."
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="contact_us_link"
+            class="font-bold text-terracotta hover:underline ml-1"
+          >Contact us on WhatsApp</a>
+        </p>
       </div>
     </aside>
   </div>
@@ -675,7 +652,7 @@
 
     const I18N = {
       en: {
-        nav_menu: "Menu & Cakes", nav_workshops: "Workshops", nav_events: "Event Enquiry", nav_status: "Check Status", nav_visit: "Visit",
+        nav_menu: "Menu & Cakes", nav_workshops: "Workshops", nav_events: "Event Enquiry", nav_visit: "Visit & Hours",
         cart_btn: "Order Bag", hero_badge: "Artisanal Patisserie & Studio · Kota Kinabalu",
         hero_title: "French Patisserie Craft, Baked Fresh in Bundusan.",
         hero_sub: "Delicate entremets, custom celebration cakes, flaky viennoiserie, and intimate hands-on baking workshops crafted daily with French butter and Sabah hospitality.",
@@ -691,9 +668,7 @@
         ev_date_label: "Event Date *", ev_pax_label: "Est. Guests / Pax", ev_notes_label: "Venue / Theme / Flavor Preferences",
         ev_hint: "Replies within 1 business day during studio hours (Tue–Sun, 10 AM – 7 PM).",
         ev_submit_btn: "Send Event Enquiry via WhatsApp",
-        status_eyebrow: "Order & Payment Tracker", status_title: "Check Transaction Status",
-        status_sub: "Enter a Transaction ID (e.g. PP-20261209-4821) to verify payment, deposit balance & order status.",
-        status_btn: "Check Status", footer_desc: "Artisanal French-inspired patisserie and baking studio in Kota Kinabalu, Sabah.",
+        footer_desc: "Artisanal French-inspired patisserie and baking studio in Kota Kinabalu, Sabah.",
         footer_loc_title: "Studio Location", footer_hours_title: "Opening Hours",
         footer_hours_text: "Tue – Sun: 10:00 AM – 7:00 PM\nMonday: Closed (Prep & Private Classes)",
         drawer_title: "Your Order Bag", drawer_sub: "Review items, choose fulfillment & pay",
@@ -708,14 +683,16 @@
         slip_upload_label: "Upload Payment Slip Screenshot *",
         pay_counter: "Pay at Counter (Self-Pickup Only)", pay_counter_sub: "Pay when collecting at T1@Bundusan",
         subtotal_label: "Order Total", btn_complete_paid: "Generate Official Receipt",
-        btn_complete_counter: "Confirm Order & Generate Receipt", receipt_heading: "Official E-Receipt",
-        receipt_tx_label: "Transaction ID", btn_save_receipt: "Save Receipt", btn_share_receipt: "Share Receipt",
+        btn_complete_counter: "Confirm Order & Generate Receipt",
+        any_question_text: "Any questions?", contact_us_link: "Contact us on WhatsApp",
+        receipt_heading: "Official E-Receipt", receipt_tx_label: "Transaction ID",
+        btn_save_receipt: "Save Receipt", btn_share_receipt: "Share Receipt",
         btn_send_wa: "Send Receipt to WhatsApp (017-811 9592)",
         toast_added: "Added to order bag", toast_saved: "Receipt image downloaded!", toast_copied: "Copied!",
         err_name: "Please enter your name first."
       },
       bm: {
-        nav_menu: "Menu & Kek", nav_workshops: "Bengkel Pastri", nav_events: "Pertanyaan Acara", nav_status: "Semak Status", nav_visit: "Lokasi",
+        nav_menu: "Menu & Kek", nav_workshops: "Bengkel Pastri", nav_events: "Pertanyaan Acara", nav_visit: "Lokasi & Waktu",
         cart_btn: "Beg Pesanan", hero_badge: "Patisserie & Studio Bakeri · Kota Kinabalu",
         hero_title: "Seni Pastri Perancis, Dibakar Segar di Bundusan.",
         hero_sub: "Kek entremet halus, kek tempahan khas, pastri berlapis rangup, dan bengkel membuat kek secara praktikal setiap hari dengan mentega Perancis asli.",
@@ -731,9 +708,7 @@
         ev_date_label: "Tarikh Acara *", ev_pax_label: "Anggaran Tetamu", ev_notes_label: "Lokasi / Tema / Pilihan Perisa",
         ev_hint: "Balasan dalam 1 hari bekerja pada waktu operasi (Sel–Aha, 10 PG – 7 PTG).",
         ev_submit_btn: "Hantar Pertanyaan Acara ke WhatsApp",
-        status_eyebrow: "Penjejak Pesanan & Bayaran", status_title: "Semak Status Transaksi",
-        status_sub: "Masukkan ID Transaksi (cth. PP-20261209-4821) untuk menyemak bayaran, baki deposit & status pesanan.",
-        status_btn: "Semak Status", footer_desc: "Patisserie berinspirasikan Perancis dan studio bakeri di Kota Kinabalu, Sabah.",
+        footer_desc: "Patisserie berinspirasikan Perancis dan studio bakeri di Kota Kinabalu, Sabah.",
         footer_loc_title: "Lokasi Studio", footer_hours_title: "Waktu Operasi",
         footer_hours_text: "Selasa – Ahad: 10:00 PG – 7:00 PTG\nIsnin: Tutup (Persediaan & Kelas)",
         drawer_title: "Beg Pesanan Anda", drawer_sub: "Semak item, pilih penghantaran & bayar",
@@ -748,14 +723,16 @@
         slip_upload_label: "Muat Naik Slip Pembayaran *",
         pay_counter: "Bayar di Kaunter (Ambil Sendiri Sahaja)", pay_counter_sub: "Bayar semasa mengambil di T1@Bundusan",
         subtotal_label: "Jumlah Pesanan", btn_complete_paid: "Jana Resit Rasmi",
-        btn_complete_counter: "Sahkan Pesanan & Jana Resit", receipt_heading: "E-Resit Rasmi",
-        receipt_tx_label: "ID Transaksi", btn_save_receipt: "Simpan Resit", btn_share_receipt: "Kongsi Resit",
+        btn_complete_counter: "Sahkan Pesanan & Jana Resit",
+        any_question_text: "Ada sebarang soalan?", contact_us_link: "Hubungi kami di WhatsApp",
+        receipt_heading: "E-Resit Rasmi", receipt_tx_label: "ID Transaksi",
+        btn_save_receipt: "Simpan Resit", btn_share_receipt: "Kongsi Resit",
         btn_send_wa: "Hantar Resit ke WhatsApp (017-811 9592)",
         toast_added: "Ditambah ke beg pesanan", toast_saved: "Gambar resit dimuat turun!", toast_copied: "Disalin!",
         err_name: "Sila masukkan nama anda dahulu."
       },
       zh: {
-        nav_menu: "精品蛋糕与甜点", nav_workshops: "烘焙工作坊", nav_events: "活动咨询", nav_status: "查询状态", nav_visit: "门店地址",
+        nav_menu: "精品蛋糕与甜点", nav_workshops: "烘焙工作坊", nav_events: "活动咨询", nav_visit: "门店地址与营业时间",
         cart_btn: "订购袋", hero_badge: "手工法式甜点与烘焙工作室 · 亚庇 Kota Kinabalu",
         hero_title: "法式匠心甜点，Bundusan 每日新鲜现烤。",
         hero_sub: "精致法式慕斯、定制庆生蛋糕、酥脆可颂塔点及小班制手工烘焙课程，严选法国进口黄油每日新鲜制作。",
@@ -771,9 +748,7 @@
         ev_date_label: "活动日期 *", ev_pax_label: "预计人数", ev_notes_label: "场地 / 主题 / 口味偏好",
         ev_hint: "营业时间内（周二至周日 10:00 AM – 7:00 PM）一个工作日内回复。",
         ev_submit_btn: "通过 WhatsApp 发送活动咨询",
-        status_eyebrow: "订单与付款查询", status_title: "查询交易状态",
-        status_sub: "输入交易编号（如 PP-20261209-4821）即可查看付款、定金尾款与订单状态。",
-        status_btn: "查询状态", footer_desc: "位于沙巴亚庇的手工法式甜点坊及小班烘焙体验工作室。",
+        footer_desc: "位于沙巴亚庇的手工法式甜点坊及小班烘焙体验工作室。",
         footer_loc_title: "工作室地址", footer_hours_title: "营业时间",
         footer_hours_text: "周二至周日：10:00 AM – 7:00 PM\n周一：店休（备料与私人包场课程）",
         drawer_title: "您的订购袋", drawer_sub: "核对餐点、选择取货方式并完成付款",
@@ -788,8 +763,10 @@
         slip_upload_label: "上传转账付款截图 *",
         pay_counter: "到店付款（仅限门店自取）", pay_counter_sub: "前往 T1@Bundusan 取货时付款",
         subtotal_label: "订单总计", btn_complete_paid: "生成官方电子收据",
-        btn_complete_counter: "确认自取订单并生成收据", receipt_heading: "官方电子收据",
-        receipt_tx_label: "交易编号 (Transaction ID)", btn_save_receipt: "保存收据图片", btn_share_receipt: "分享收据",
+        btn_complete_counter: "确认自取订单并生成收据",
+        any_question_text: "有任何疑问？", contact_us_link: "通过 WhatsApp 联系我们",
+        receipt_heading: "官方电子收据", receipt_tx_label: "交易编号 (Transaction ID)",
+        btn_save_receipt: "保存收据图片", btn_share_receipt: "分享收据",
         btn_send_wa: "发送收据至 WhatsApp (017-811 9592)",
         toast_added: "已加入订购袋", toast_saved: "收据图片已保存！", toast_copied: "已复制！",
         err_name: "请先填写您的姓名。"
@@ -818,7 +795,6 @@
     let uploadedSlipDataUrl = "";
     let uploadedSlipName = "";
     let lastGeneratedReceipt = null;
-    const transactionRegistry = new Map();
 
     (function initDates() {
       const d = new Date();
@@ -965,7 +941,6 @@
       syncReceiptButtonState();
     }
 
-    // Gate: DuitNow QR requires a slip screenshot upload before enabling Generate Official Receipt
     function syncReceiptButtonState() {
       const btn = document.getElementById("completeOrderBtn");
       if (paymentMethod === "duitnow") {
@@ -1123,8 +1098,6 @@
       };
 
       lastGeneratedReceipt = receipt;
-      transactionRegistry.set(txId.toUpperCase(), receipt);
-      document.getElementById("lookupTxInput").value = txId;
 
       document.getElementById("receiptTxId").textContent = receipt.txId;
       document.getElementById("receiptBadgeStatus").textContent = receipt.statusLabel;
@@ -1180,26 +1153,6 @@
       ].filter(Boolean).join("\n");
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-    });
-
-    // Status Lookup
-    document.getElementById("statusLookupForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const query = document.getElementById("lookupTxInput").value.trim().toUpperCase();
-      const box = document.getElementById("statusResultBox");
-      box.classList.remove("hidden");
-      const found = transactionRegistry.get(query);
-      if (found) {
-        box.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="font-mono font-bold text-espresso">${found.txId}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-600/15 text-emerald-900 font-bold text-[10px]">${found.statusLabel}</span>
-          </div>
-          <p class="text-espresso/80"><strong>${found.customerName}</strong> · ${found.fulfillmentLabel} · Paid: <strong>RM ${found.payNow.toFixed(2)}</strong> / Total: <strong>RM ${found.total.toFixed(2)}</strong></p>
-        `;
-      } else {
-        box.innerHTML = `<p class="text-espresso/75">No local session record found for <span class="font-mono font-bold">${query || "—"}</span>. Generate an order first or send your ID to WhatsApp <a href="https://wa.me/${WHATSAPP_NUMBER}" class="underline font-semibold">017-811 9592</a>.</p>`;
-      }
     });
 
     async function saveReceiptAsImage() {
