@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <script>
-    /* Always open at the top */
+    /* Always open at the top on initial load or refresh */
     (function () {
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       if (location.hash) history.replaceState(null, "", location.pathname + location.search);
@@ -159,7 +159,7 @@
   <!-- Menu & Custom Cake Catalog -->
   <section id="menu" class="py-14 sm:py-20 border-t border-espresso/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
         <div>
           <span data-i18n="menu_eyebrow" class="text-xs uppercase tracking-[0.2em] text-terracotta font-bold">Curated Patisserie Menu</span>
           <h2 data-i18n="menu_title" class="font-serif-display text-3xl sm:text-4xl font-semibold text-espresso mt-1.5">
@@ -173,6 +173,25 @@
           <button type="button" data-cat="pastries" data-i18n="tab_pastries" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-espresso hover:bg-espresso/10 transition-all">Daily Pastries & Tarts</button>
           <button type="button" data-cat="gifts" data-i18n="tab_gifts" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-espresso hover:bg-espresso/10 transition-all">Festive Gift Boxes</button>
         </div>
+      </div>
+
+      <!-- Quick Search + 24h Cake Cutoff Banner -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 p-3.5 rounded-2xl bg-champagne/75 border border-espresso/10">
+        <div class="relative flex-1 max-w-md">
+          <input
+            type="search"
+            id="menuSearchInput"
+            data-i18n-placeholder="search_placeholder"
+            placeholder="Search pistachio, basque, yuzu, croissant, nut-free..."
+            class="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-espresso/15 text-xs focus:outline-none focus:border-terracotta"
+          />
+          <svg class="w-4 h-4 text-espresso/45 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+          </svg>
+        </div>
+        <p data-i18n="cutoff_reminder" class="text-[11px] font-semibold text-espresso/80">
+          24h Notice Reminder: Whole & custom cakes require at least 24 hours' advance order.
+        </p>
       </div>
 
       <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
@@ -395,6 +414,22 @@
       </div>
 
       <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- Saved Recent Receipt Banner (Persisted via localStorage) -->
+        <div id="savedReceiptBanner" class="hidden p-3 rounded-2xl bg-white border border-sagegold/40 items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <span class="block text-[10px] uppercase tracking-wider font-bold text-sagegold" data-i18n="saved_receipt_label">Saved Receipt</span>
+            <span id="savedReceiptSummaryText" class="font-mono font-bold text-espresso truncate block">PP-...</span>
+          </div>
+          <button
+            type="button"
+            id="reopenSavedReceiptBtn"
+            data-i18n="view_receipt_btn"
+            class="px-3 py-1.5 rounded-xl bg-champagne hover:bg-espresso hover:text-cream text-espresso font-bold text-[11px] shrink-0 transition-colors"
+          >
+            View
+          </button>
+        </div>
+
         <div id="cartItemsContainer" class="space-y-3"></div>
 
         <div id="checkoutFormSection" class="space-y-4 pt-4 border-t border-espresso/10 hidden">
@@ -435,7 +470,11 @@
             <input type="text" id="orderNotes" placeholder="e.g. Happy Birthday Sarah" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-terracotta" />
           </div>
 
-          <!-- Payment Method + 50% Deposit vs 100% Full + Slip Upload Gate -->
+          <p data-i18n="cutoff_reminder" class="text-[11px] text-espresso/75 bg-champagne/80 px-3 py-2 rounded-xl border border-espresso/10">
+            24h Notice Reminder: Whole & custom cakes require at least 24 hours' advance order.
+          </p>
+
+          <!-- Payment Method + 50% Deposit vs 100% Full + Copy Account + Slip Upload Gate -->
           <div class="pt-1 space-y-2.5">
             <label data-i18n="label_payment" class="block text-xs font-bold uppercase tracking-wider text-espresso/80">Payment Method</label>
 
@@ -475,7 +514,7 @@
                 </div>
               </div>
 
-              <!-- QR + Account Info -->
+              <!-- QR + Copyable Bank Account Info -->
               <div class="flex items-center gap-3 pt-2 border-t border-espresso/10">
                 <div class="w-16 h-16 rounded-xl bg-white p-1.5 border border-espresso/10 shrink-0 flex items-center justify-center">
                   <svg viewBox="0 0 64 64" class="w-full h-full text-espresso" fill="currentColor">
@@ -490,9 +529,19 @@
                     <rect x="44" y="44" width="14" height="14"/>
                   </svg>
                 </div>
-                <div class="text-xs space-y-0.5">
+                <div class="text-xs space-y-1 flex-1 min-w-0">
                   <p class="font-bold text-espresso">PETITE PASTRY STUDIO</p>
-                  <p class="text-[11px] text-espresso/75">Maybank · 5101 4489 2210</p>
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="text-[11px] text-espresso/80 font-mono">Maybank · 5101 4489 2210</p>
+                    <button
+                      type="button"
+                      id="copyAcctBtn"
+                      data-i18n="copy_acct_btn"
+                      class="px-2 py-0.5 rounded-md bg-white border border-espresso/15 hover:border-terracotta text-[10px] font-bold text-espresso shrink-0"
+                    >
+                      Copy No.
+                    </button>
+                  </div>
                   <p data-i18n="qr_instruction" class="text-[11px] text-espresso/70 leading-snug">
                     Attach your payment screenshot below to unlock receipt generation.
                   </p>
@@ -547,7 +596,6 @@
           <span id="completeOrderBtnText" data-i18n="btn_complete_paid">Generate Official Receipt</span>
         </button>
 
-        <!-- Direct WhatsApp Contact Link Under Generate Receipt -->
         <p class="text-center text-[11px] text-espresso/70 pt-0.5">
           <span data-i18n="any_question_text">Any questions?</span>
           <a
@@ -606,7 +654,6 @@
 
         <div id="receiptItemsList" class="space-y-2"></div>
 
-        <!-- Attached Slip Thumbnail on Receipt -->
         <div id="receiptSlipSection" class="hidden p-2.5 rounded-xl bg-champagne/65 border border-espresso/10 flex items-center gap-3">
           <img id="receiptSlipThumb" src="" alt="Payment slip" class="w-12 h-12 rounded-lg object-cover border border-espresso/10" />
           <div>
@@ -646,9 +693,10 @@
   <canvas id="receiptCanvas" width="720" height="960" class="hidden"></canvas>
 
   <script>
-    // Top-level configuration flag: set false to disable KK Delivery and show "Coming Soon"
     const DELIVERY_ENABLED = true;
     const WHATSAPP_NUMBER = "60178119592";
+    const MAYBANK_ACCT_NO = "5101 4489 2210";
+    const RECEIPT_STORAGE_KEY = "petite_pastry_last_receipt_v1";
 
     const I18N = {
       en: {
@@ -659,6 +707,8 @@
         hero_cta_menu: "Order Custom Cakes & Bakes", hero_cta_workshop: "Join Baking Workshops",
         menu_eyebrow: "Curated Patisserie Menu", menu_title: "Custom Cakes & Daily Bakes",
         tab_all: "All Creations", tab_cakes: "Whole Cakes", tab_pastries: "Daily Pastries & Tarts", tab_gifts: "Festive Gift Boxes",
+        search_placeholder: "Search pistachio, basque, yuzu, croissant, nut-free...",
+        cutoff_reminder: "24h Notice Reminder: Whole & custom cakes require at least 24 hours' advance order.",
         add_btn: "Add to Order", ws_eyebrow: "Bundusan Baking Studio", ws_title: "Hands-On Baking Workshops",
         ws_sub: "Learn French pastry techniques in our cozy T1@Bundusan studio. All ingredients, tools, recipe booklets, and take-home boxes included.",
         reserve_btn: "Reserve Seat",
@@ -672,6 +722,7 @@
         footer_loc_title: "Studio Location", footer_hours_title: "Opening Hours",
         footer_hours_text: "Tue – Sun: 10:00 AM – 7:00 PM\nMonday: Closed (Prep & Private Classes)",
         drawer_title: "Your Order Bag", drawer_sub: "Review items, choose fulfillment & pay",
+        saved_receipt_label: "Saved Receipt", view_receipt_btn: "View",
         empty_cart: "Your order bag is empty.", label_name: "Customer Name *", label_order_type: "Order Type",
         opt_pickup: "Self-Pickup @ Bundusan", opt_delivery: "KK Delivery", coming_soon: "Coming Soon",
         delivery_note: "Delivery via GrabExpress / Lalamove (KK Area) — prepaid via DuitNow QR.",
@@ -679,6 +730,7 @@
         label_payment: "Payment Method", pay_duitnow: "DuitNow QR / Bank Transfer",
         pay_duitnow_sub: "Upload transfer slip below to unlock Official Receipt",
         deposit_label: "Payment Coverage", opt_deposit_50: "50% Deposit Now", opt_pay_100: "100% Full Payment",
+        copy_acct_btn: "Copy No.",
         qr_instruction: "Attach your payment screenshot below to unlock receipt generation.",
         slip_upload_label: "Upload Payment Slip Screenshot *",
         pay_counter: "Pay at Counter (Self-Pickup Only)", pay_counter_sub: "Pay when collecting at T1@Bundusan",
@@ -699,6 +751,8 @@
         hero_cta_menu: "Tempah Kek & Pastri", hero_cta_workshop: "Sertai Bengkel Bakeri",
         menu_eyebrow: "Menu Pilihan Patisserie", menu_title: "Kek Hari Jadi & Pastri Harian",
         tab_all: "Semua Menu", tab_cakes: "Kek Sebiji", tab_pastries: "Pastri & Tart Harian", tab_gifts: "Kotak Hadiah",
+        search_placeholder: "Cari pistachio, basque, yuzu, croissant, bebas kekacang...",
+        cutoff_reminder: "Peringatan 24 Jam: Kek sebiji & tempahan khas memerlukan tempahan sekurang-kurangnya 24 jam awal.",
         add_btn: "Tambah Pesanan", ws_eyebrow: "Studio Bakeri Bundusan", ws_title: "Bengkel Bakeri Praktikal",
         ws_sub: "Pelajari teknik pastri Perancis di studio T1@Bundusan kami. Semua bahan, peralatan, resipi dan kotak bawa pulang disediakan.",
         reserve_btn: "Tempah Tempat",
@@ -712,6 +766,7 @@
         footer_loc_title: "Lokasi Studio", footer_hours_title: "Waktu Operasi",
         footer_hours_text: "Selasa – Ahad: 10:00 PG – 7:00 PTG\nIsnin: Tutup (Persediaan & Kelas)",
         drawer_title: "Beg Pesanan Anda", drawer_sub: "Semak item, pilih penghantaran & bayar",
+        saved_receipt_label: "Resit Tersimpan", view_receipt_btn: "Lihat",
         empty_cart: "Beg pesanan anda kosong.", label_name: "Nama Pelanggan *", label_order_type: "Jenis Pesanan",
         opt_pickup: "Ambil Sendiri @ Bundusan", opt_delivery: "Penghantaran KK", coming_soon: "Akan Datang",
         delivery_note: "Penghantaran melalui GrabExpress / Lalamove (Kawasan KK) — prabayar melalui DuitNow QR.",
@@ -719,6 +774,7 @@
         label_payment: "Kaedah Pembayaran", pay_duitnow: "DuitNow QR / Pindahan Bank",
         pay_duitnow_sub: "Muat naik slip bayaran di bawah untuk membuka Resit Rasmi",
         deposit_label: "Pilihan Bayaran", opt_deposit_50: "Deposit 50% Sekarang", opt_pay_100: "Bayaran Penuh 100%",
+        copy_acct_btn: "Salin No.",
         qr_instruction: "Lampirkan tangkapan skrin slip bayaran di bawah untuk menjana resit.",
         slip_upload_label: "Muat Naik Slip Pembayaran *",
         pay_counter: "Bayar di Kaunter (Ambil Sendiri Sahaja)", pay_counter_sub: "Bayar semasa mengambil di T1@Bundusan",
@@ -739,6 +795,8 @@
         hero_cta_menu: "预订定制蛋糕与甜点", hero_cta_workshop: "报名烘焙工作坊",
         menu_eyebrow: "主厨精选甜点单", menu_title: "定制庆生蛋糕与每日烘焙",
         tab_all: "全部甜点", tab_cakes: "整模庆生蛋糕", tab_pastries: "每日塔点与酥点", tab_gifts: "节庆伴手礼盒",
+        search_placeholder: "搜索开心果、巴斯克、柚子、可颂、低糖、无坚果...",
+        cutoff_reminder: "24小时预订提醒：整模与定制蛋糕请至少提前 24 小时预订。",
         add_btn: "加入订购袋", ws_eyebrow: "Bundusan 烘焙工作室", ws_title: "小班制手工烘焙课程",
         ws_sub: "在温馨的 T1@Bundusan 工作室学习正宗法式甜点工艺。学费已包含全部食材、器具、食谱及精美打包盒。",
         reserve_btn: "预约名额",
@@ -752,6 +810,7 @@
         footer_loc_title: "工作室地址", footer_hours_title: "营业时间",
         footer_hours_text: "周二至周日：10:00 AM – 7:00 PM\n周一：店休（备料与私人包场课程）",
         drawer_title: "您的订购袋", drawer_sub: "核对餐点、选择取货方式并完成付款",
+        saved_receipt_label: "已保存收据", view_receipt_btn: "查看",
         empty_cart: "您的订购袋还是空的。", label_name: "顾客姓名 *", label_order_type: "取货 / 配送方式",
         opt_pickup: "门店自取 @ Bundusan", opt_delivery: "亚庇市区配送", coming_soon: "即将推出",
         delivery_note: "通过 GrabExpress / Lalamove 配送（亚庇地区）— 需先通过 DuitNow QR 预付。",
@@ -759,6 +818,7 @@
         label_payment: "付款方式", pay_duitnow: "DuitNow QR / 银行转账",
         pay_duitnow_sub: "上传转账截图后即可解锁官方电子收据",
         deposit_label: "付款比例", opt_deposit_50: "支付 50% 定金", opt_pay_100: "支付 100% 全款",
+        copy_acct_btn: "复制账号",
         qr_instruction: "请在下方上传转账付款截图以解锁生成电子收据。",
         slip_upload_label: "上传转账付款截图 *",
         pay_counter: "到店付款（仅限门店自取）", pay_counter_sub: "前往 T1@Bundusan 取货时付款",
@@ -774,24 +834,79 @@
     };
 
     const PRODUCTS = [
-      { id: "p1", category: "cakes", image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80", name: { en: "Strawberry Pistachio Entremet", bm: "Entremet Strawberi & Pistachio", zh: "草莓开心果法式慕斯蛋糕" }, desc: { en: "Roasted pistachio mousseline, fresh strawberries, vanilla sponge & mirror glaze.", bm: "Mousseline pistachio panggang, strawberi segar, span vanila & glis.", zh: "烘烤开心果慕斯林、新鲜草莓、香草海绵蛋糕与镜面淋面。" }, sizes: [{ label: '6"', price: 118 }, { label: '8"', price: 168 }] },
-      { id: "p2", category: "cakes", image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=80", name: { en: "Burnt Basque Cheesecake", bm: "Kek Keju Basque Hangus", zh: "焦香巴斯克芝士蛋糕" }, desc: { en: "Caramelized top with a velvety vanilla cream cheese center.", bm: "Permukaan berkaramel dengan inti keju vanila yang lembut.", zh: "焦糖化外皮搭配丝滑香草奶油芝士内馅。" }, sizes: [{ label: '6"', price: 78 }, { label: '8"', price: 112 }] },
-      { id: "p3", category: "pastries", image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=80", name: { en: "Yuzu Lemon Meringue Tart", bm: "Tart Lemon Yuzu & Meringue", zh: "日本柚子柠檬蛋白霜塔" }, desc: { en: "Crisp tart shell with tangy Japanese yuzu curd and torched meringue.", bm: "Kulit tart rangup berinti yuzu Jepun dan meringue bakar.", zh: "酥脆甜塔壳注入酸甜日本柚子凝乳与火炙蛋白霜。" }, price: 18 },
-      { id: "p4", category: "gifts", image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=80", name: { en: "Artisanal Financier & Madeleine Box", bm: "Kotak Hadiah Financier & Madeleine", zh: "法式费南雪与玛德琳礼盒" }, desc: { en: "8-piece ribboned gift box with brown butter financiers & madeleines.", bm: "Kotak hadiah 8 keping financier mentega perang & madeleine.", zh: "8枚装丝带礼盒，含焦化黄油费南雪与玛德琳。" }, price: 45 }
+      {
+        id: "p1", category: "cakes",
+        image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80",
+        tags: [
+          { en: "Contains Tree Nuts", bm: "Mengandungi Kekacang", zh: "含坚果" },
+          { en: "Dairy & Egg", bm: "Tenusu & Telur", zh: "含乳蛋" }
+        ],
+        name: { en: "Strawberry Pistachio Entremet", bm: "Entremet Strawberi & Pistachio", zh: "草莓开心果法式慕斯蛋糕" },
+        desc: { en: "Roasted pistachio mousseline, fresh strawberries, vanilla sponge & mirror glaze.", bm: "Mousseline pistachio panggang, strawberi segar, span vanila & glis.", zh: "烘烤开心果慕斯林、新鲜草莓、香草海绵蛋糕与镜面淋面。" },
+        sizes: [{ label: '6"', price: 118 }, { label: '8"', price: 168 }]
+      },
+      {
+        id: "p2", category: "cakes",
+        image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=80",
+        tags: [
+          { en: "Nut-Free", bm: "Bebas Kekacang", zh: "无坚果" },
+          { en: "Less Sweet", bm: "Kurang Manis", zh: "微甜配方" }
+        ],
+        name: { en: "Burnt Basque Cheesecake", bm: "Kek Keju Basque Hangus", zh: "焦香巴斯克芝士蛋糕" },
+        desc: { en: "Caramelized top with a velvety vanilla cream cheese center.", bm: "Permukaan berkaramel dengan inti keju vanila yang lembut.", zh: "焦糖化外皮搭配丝滑香草奶油芝士内馅。" },
+        sizes: [{ label: '6"', price: 78 }, { label: '8"', price: 112 }]
+      },
+      {
+        id: "p3", category: "pastries",
+        image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=80",
+        tags: [
+          { en: "Nut-Free", bm: "Bebas Kekacang", zh: "无坚果" },
+          { en: "Citrus Fresh", bm: "Segar Yuzu", zh: "清爽柚香" }
+        ],
+        name: { en: "Yuzu Lemon Meringue Tart", bm: "Tart Lemon Yuzu & Meringue", zh: "日本柚子柠檬蛋白霜塔" },
+        desc: { en: "Crisp tart shell with tangy Japanese yuzu curd and torched meringue.", bm: "Kulit tart rangup berinti yuzu Jepun dan meringue bakar.", zh: "酥脆甜塔壳注入酸甜日本柚子凝乳与火炙蛋白霜。" },
+        price: 18
+      },
+      {
+        id: "p4", category: "gifts",
+        image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=80",
+        tags: [
+          { en: "Contains Almond", bm: "Mengandungi Badam", zh: "含杏仁粉" },
+          { en: "French Butter", bm: "Mentega Perancis", zh: "法国黄油" }
+        ],
+        name: { en: "Artisanal Financier & Madeleine Box", bm: "Kotak Hadiah Financier & Madeleine", zh: "法式费南雪与玛德琳礼盒" },
+        desc: { en: "8-piece ribboned gift box with brown butter financiers & madeleines.", bm: "Kotak hadiah 8 keping financier mentega perang & madeleine.", zh: "8枚装丝带礼盒，含焦化黄油费南雪与玛德琳。" },
+        price: 45
+      }
     ];
 
     const WORKSHOPS = [
-      { id: "w1", image: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=900&q=80", date: "Sat, 19 Dec · 1:30 PM – 5:00 PM", level: { en: "Beginner Friendly", bm: "Sesuai Pemula", zh: "零基础友好" }, name: { en: "French Macaron Masterclass", bm: "Kelas Induk Macaron Perancis", zh: "法式马卡龙大师体验课" }, desc: { en: "Master Swiss meringue piping, macaronage & ganache fillings. Take home 12 macarons.", bm: "Kuasai meringue Swiss, macaronage & inti ganache. Bawa pulang 12 biji.", zh: "掌握瑞士蛋白霜打发、翻拌技巧与甘纳许夹心，带走12颗成品。" }, price: 180 },
-      { id: "w2", image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80", date: "Sun, 27 Dec · 10:30 AM – 2:00 PM", level: { en: "All Levels", bm: "Semua Tahap", zh: "全水平适合" }, name: { en: "Artisanal Tart & Pastry Basics", bm: "Asas Tart & Pastri Artisanal", zh: "法式酥脆塔点基础课" }, desc: { en: "Blind-bake crisp tart shells, vanilla pastry cream & seasonal fruit glaze.", bm: "Bakar kulit tart rangup, krim vanila & hiasan buah segar.", zh: "学习酥脆甜塔皮盲烤、香草卡仕达酱与时令鲜果装饰。" }, price: 165 }
+      {
+        id: "w1", image: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=900&q=80",
+        date: "Sat, 19 Dec · 1:30 PM – 5:00 PM",
+        level: { en: "Beginner Friendly", bm: "Sesuai Pemula", zh: "零基础友好" },
+        name: { en: "French Macaron Masterclass", bm: "Kelas Induk Macaron Perancis", zh: "法式马卡龙大师体验课" },
+        desc: { en: "Master Swiss meringue piping, macaronage & ganache fillings. Take home 12 macarons.", bm: "Kuasai meringue Swiss, macaronage & inti ganache. Bawa pulang 12 biji.", zh: "掌握瑞士蛋白霜打发、翻拌技巧与甘纳许夹心，带走12颗成品。" },
+        price: 180
+      },
+      {
+        id: "w2", image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80",
+        date: "Sun, 27 Dec · 10:30 AM – 2:00 PM",
+        level: { en: "All Levels", bm: "Semua Tahap", zh: "全水平适合" },
+        name: { en: "Artisanal Tart & Pastry Basics", bm: "Asas Tart & Pastri Artisanal", zh: "法式酥脆塔点基础课" },
+        desc: { en: "Blind-bake crisp tart shells, vanilla pastry cream & seasonal fruit glaze.", bm: "Bakar kulit tart rangup, krim vanila & hiasan buah segar.", zh: "学习酥脆甜塔皮盲烤、香草卡仕达酱与时令鲜果装饰。" },
+        price: 165
+      }
     ];
 
     let currentLang = "en";
     let activeCategory = "all";
+    let searchQuery = "";
     let selectedSizes = {};
     let cart = [];
-    let orderType = "pickup"; // 'pickup' | 'delivery'
-    let paymentMethod = "duitnow"; // 'duitnow' | 'counter'
-    let paymentPlan = "full"; // 'full' | 'deposit50'
+    let orderType = "pickup";
+    let paymentMethod = "duitnow";
+    let paymentPlan = "full";
     let uploadedSlipDataUrl = "";
     let uploadedSlipName = "";
     let lastGeneratedReceipt = null;
@@ -808,11 +923,30 @@
 
     function renderMenu() {
       const grid = document.getElementById("menuGrid");
-      const list = activeCategory === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === activeCategory);
+      const q = searchQuery.trim().toLowerCase();
+      const list = PRODUCTS.filter(p => {
+        const catMatch = activeCategory === "all" || p.category === activeCategory;
+        if (!catMatch) return false;
+        if (!q) return true;
+        const haystack = [
+          p.name.en, p.name.bm, p.name.zh,
+          p.desc.en, p.desc.bm, p.desc.zh,
+          ...(p.tags || []).flatMap(t => [t.en, t.bm, t.zh])
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+
       grid.innerHTML = list.map(item => {
         const hasSizes = Array.isArray(item.sizes);
         const curSize = hasSizes ? (selectedSizes[item.id] || item.sizes[0].label) : "";
         const price = hasSizes ? (item.sizes.find(s => s.label === curSize) || item.sizes[0]).price : item.price;
+
+        const tagsHtml = (item.tags || []).length
+          ? `<div class="flex flex-wrap gap-1.5 mt-2.5">${item.tags.map(t =>
+              `<span class="px-2 py-0.5 rounded-md bg-champagne text-espresso/80 text-[10px] font-semibold border border-espresso/10">${t[currentLang]}</span>`
+            ).join("")}</div>`
+          : "";
+
         const sizeHtml = hasSizes ? `<div class="flex gap-1.5 mt-3">${item.sizes.map(s => `
           <button type="button" data-product-id="${item.id}" data-size="${s.label.replace(/"/g, "in")}" class="size-select-btn px-3 py-1 rounded-full text-xs font-semibold border ${s.label === curSize ? "bg-espresso text-cream border-espresso" : "bg-cream text-espresso border-espresso/15"}">${s.label}</button>
         `).join("")}</div>` : "";
@@ -827,6 +961,7 @@
               <div>
                 <h3 class="font-serif-display text-lg font-semibold">${item.name[currentLang]}</h3>
                 <p class="text-xs text-espresso/70 mt-1.5 leading-relaxed">${item.desc[currentLang]}</p>
+                ${tagsHtml}
                 ${sizeHtml}
               </div>
               <div class="pt-4 mt-4 border-t border-espresso/10 flex items-center justify-between">
@@ -898,6 +1033,19 @@
       return { ...base, payNow, balanceDue };
     }
 
+    function syncSavedReceiptBanner() {
+      const banner = document.getElementById("savedReceiptBanner");
+      const summaryEl = document.getElementById("savedReceiptSummaryText");
+      if (lastGeneratedReceipt && lastGeneratedReceipt.txId) {
+        banner.classList.remove("hidden");
+        banner.classList.add("flex");
+        summaryEl.textContent = `${lastGeneratedReceipt.txId} · RM ${lastGeneratedReceipt.payNow.toFixed(2)}`;
+      } else {
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+      }
+    }
+
     function updateCartUI() {
       const { count, total, payNow, balanceDue } = getCartTotals();
       document.getElementById("desktopCartCount").textContent = count;
@@ -907,12 +1055,14 @@
       document.getElementById("payNowAmount").textContent = `RM ${payNow.toFixed(2)}`;
       document.getElementById("balanceDueAmount").textContent = `RM ${balanceDue.toFixed(2)}`;
 
+      syncSavedReceiptBanner();
+
       const container = document.getElementById("cartItemsContainer");
       const formSection = document.getElementById("checkoutFormSection");
       const footer = document.getElementById("drawerFooter");
 
       if (cart.length === 0) {
-        container.innerHTML = `<div class="py-10 text-center rounded-2xl bg-champagne/60 border border-espresso/10 text-xs text-espresso/70">${I18N[currentLang].empty_cart}</div>`;
+        container.innerHTML = `<div class="py-8 text-center rounded-2xl bg-champagne/60 border border-espresso/10 text-xs text-espresso/70">${I18N[currentLang].empty_cart}</div>`;
         formSection.classList.add("hidden");
         footer.classList.add("hidden");
         return;
@@ -943,11 +1093,7 @@
 
     function syncReceiptButtonState() {
       const btn = document.getElementById("completeOrderBtn");
-      if (paymentMethod === "duitnow") {
-        btn.disabled = !uploadedSlipDataUrl;
-      } else {
-        btn.disabled = false;
-      }
+      btn.disabled = paymentMethod === "duitnow" ? !uploadedSlipDataUrl : false;
     }
 
     function setPaymentPlan(plan) {
@@ -1057,14 +1203,54 @@
         `Schedule: ${r.date} @ ${r.time}`,
         `Payment: ${r.paymentLabel}`,
         `----------------`,
-        ...r.items.map((it, i) => `${i + 1}. ${it.title} x${it.qty} — RM ${(it.price * it.qty).toFixed(2)}`),
+        ...(r.items || []).map((it, i) => `${i + 1}. ${it.title} x${it.qty} — RM ${(it.price * it.qty).toFixed(2)}`),
         `----------------`,
-        `Paid Now: *RM ${r.payNow.toFixed(2)}*`,
-        `Order Total: RM ${r.total.toFixed(2)} (Balance Due: RM ${r.balanceDue.toFixed(2)})`
+        `Paid Now: *RM ${Number(r.payNow).toFixed(2)}*`,
+        `Order Total: RM ${Number(r.total).toFixed(2)} (Balance Due: RM ${Number(r.balanceDue).toFixed(2)})`
       ];
       if (r.notes) lines.push(`Notes: ${r.notes}`);
       if (r.slipName) lines.push(`Slip File: ${r.slipName}`);
       return lines.join("\n");
+    }
+
+    function renderReceiptModal(receipt) {
+      lastGeneratedReceipt = receipt;
+      try {
+        localStorage.setItem(RECEIPT_STORAGE_KEY, JSON.stringify({ ...receipt, slipDataUrl: "" }));
+      } catch (_) {}
+
+      document.getElementById("receiptTxId").textContent = receipt.txId;
+      document.getElementById("receiptBadgeStatus").textContent = receipt.statusLabel;
+      document.getElementById("receiptCustName").textContent = receipt.customerName;
+      document.getElementById("receiptDateTime").textContent = `${receipt.date} · ${receipt.time}`;
+      document.getElementById("receiptFulfillment").textContent = receipt.fulfillmentLabel;
+      document.getElementById("receiptPayment").textContent = receipt.paymentLabel;
+      document.getElementById("receiptPaidNow").textContent = `RM ${Number(receipt.payNow).toFixed(2)}`;
+      document.getElementById("receiptBalanceSummary").textContent = `RM ${Number(receipt.total).toFixed(2)} / Due RM ${Number(receipt.balanceDue).toFixed(2)}`;
+
+      document.getElementById("receiptItemsList").innerHTML = (receipt.items || []).map(it => `
+        <div class="flex justify-between">
+          <span>${it.title} ×${it.qty}</span>
+          <span class="font-bold">RM ${(it.price * it.qty).toFixed(2)}</span>
+        </div>
+      `).join("");
+
+      const slipSec = document.getElementById("receiptSlipSection");
+      if (receipt.slipDataUrl) {
+        slipSec.classList.remove("hidden");
+        slipSec.classList.add("flex");
+        document.getElementById("receiptSlipThumb").src = receipt.slipDataUrl;
+        document.getElementById("receiptSlipMeta").textContent = receipt.slipName || "Uploaded screenshot";
+      } else {
+        slipSec.classList.add("hidden");
+        slipSec.classList.remove("flex");
+      }
+
+      document.getElementById("sendWhatsAppFinalBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppText(receipt))}`;
+      document.getElementById("cartDrawerOverlay").classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+      document.getElementById("receiptModal").classList.remove("hidden");
+      syncSavedReceiptBanner();
     }
 
     function openOfficialReceipt() {
@@ -1097,42 +1283,19 @@
         balanceDue
       };
 
-      lastGeneratedReceipt = receipt;
-
-      document.getElementById("receiptTxId").textContent = receipt.txId;
-      document.getElementById("receiptBadgeStatus").textContent = receipt.statusLabel;
-      document.getElementById("receiptCustName").textContent = receipt.customerName;
-      document.getElementById("receiptDateTime").textContent = `${receipt.date} · ${receipt.time}`;
-      document.getElementById("receiptFulfillment").textContent = receipt.fulfillmentLabel;
-      document.getElementById("receiptPayment").textContent = receipt.paymentLabel;
-      document.getElementById("receiptPaidNow").textContent = `RM ${receipt.payNow.toFixed(2)}`;
-      document.getElementById("receiptBalanceSummary").textContent = `RM ${receipt.total.toFixed(2)} / Due RM ${receipt.balanceDue.toFixed(2)}`;
-
-      document.getElementById("receiptItemsList").innerHTML = receipt.items.map(it => `
-        <div class="flex justify-between">
-          <span>${it.title} ×${it.qty}</span>
-          <span class="font-bold">RM ${(it.price * it.qty).toFixed(2)}</span>
-        </div>
-      `).join("");
-
-      const slipSec = document.getElementById("receiptSlipSection");
-      if (receipt.slipDataUrl) {
-        slipSec.classList.remove("hidden");
-        slipSec.classList.add("flex");
-        document.getElementById("receiptSlipThumb").src = receipt.slipDataUrl;
-        document.getElementById("receiptSlipMeta").textContent = receipt.slipName || "Uploaded screenshot";
-      } else {
-        slipSec.classList.add("hidden");
-        slipSec.classList.remove("flex");
-      }
-
-      document.getElementById("sendWhatsAppFinalBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppText(receipt))}`;
-      document.getElementById("cartDrawerOverlay").classList.add("hidden");
-      document.body.classList.remove("overflow-hidden");
-      document.getElementById("receiptModal").classList.remove("hidden");
+      renderReceiptModal(receipt);
     }
 
-    // Event Enquiry Form -> WhatsApp
+    (function loadPersistedReceipt() {
+      try {
+        const raw = localStorage.getItem(RECEIPT_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.txId) lastGeneratedReceipt = parsed;
+        }
+      } catch (_) {}
+    })();
+
     document.getElementById("eventEnquiryForm").addEventListener("submit", function (e) {
       e.preventDefault();
       const name = document.getElementById("evName").value.trim();
@@ -1168,7 +1331,7 @@
       ctx.fillText("PETITE PASTRY · E-RECEIPT", 70, 105);
       ctx.fillStyle = "#B59A6D";
       ctx.font = "bold 16px sans-serif";
-      ctx.fillText(`TX ID: ${lastGeneratedReceipt.txId} · PAID RM ${lastGeneratedReceipt.payNow.toFixed(2)}`, 70, 145);
+      ctx.fillText(`TX ID: ${lastGeneratedReceipt.txId} · PAID RM ${Number(lastGeneratedReceipt.payNow).toFixed(2)}`, 70, 145);
 
       ctx.fillStyle = "#2C221E";
       ctx.font = "bold 20px sans-serif";
@@ -1176,10 +1339,10 @@
       ctx.font = "18px sans-serif";
       ctx.fillText(`Status: ${lastGeneratedReceipt.statusLabel}`, 70, 268);
       ctx.fillText(`Schedule: ${lastGeneratedReceipt.date} @ ${lastGeneratedReceipt.time}`, 70, 306);
-      ctx.fillText(`Order Total: RM ${lastGeneratedReceipt.total.toFixed(2)} (Due: RM ${lastGeneratedReceipt.balanceDue.toFixed(2)})`, 70, 344);
+      ctx.fillText(`Order Total: RM ${Number(lastGeneratedReceipt.total).toFixed(2)} (Due: RM ${Number(lastGeneratedReceipt.balanceDue).toFixed(2)})`, 70, 344);
 
       let y = 400;
-      lastGeneratedReceipt.items.forEach(it => {
+      (lastGeneratedReceipt.items || []).forEach(it => {
         ctx.fillText(`${it.title} x${it.qty} — RM ${(it.price * it.qty).toFixed(2)}`, 70, y);
         y += 34;
       });
@@ -1218,6 +1381,10 @@
           el.innerHTML = k === "footer_hours_text" ? dict[k].replace("\n", "<br />") : dict[k];
         }
       });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const k = el.getAttribute("data-i18n-placeholder");
+        if (dict[k]) el.placeholder = dict[k];
+      });
       document.querySelectorAll(".lang-btn").forEach(btn => {
         const active = btn.getAttribute("data-lang") === lang;
         btn.className = active ? "lang-btn px-2.5 py-1 rounded-full bg-espresso text-cream" : "lang-btn px-2.5 py-1 rounded-full text-espresso/75";
@@ -1237,6 +1404,11 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.add("opacity-0", "translate-y-2"), 2000);
     }
+
+    document.getElementById("menuSearchInput").addEventListener("input", function (e) {
+      searchQuery = e.target.value || "";
+      renderMenu();
+    });
 
     document.addEventListener("click", function (e) {
       const langBtn = e.target.closest(".lang-btn");
@@ -1268,6 +1440,15 @@
     document.getElementById("mobileCartBtn").addEventListener("click", () => { document.getElementById("cartDrawerOverlay").classList.remove("hidden"); document.body.classList.add("overflow-hidden"); });
     document.getElementById("closeCartBtn").addEventListener("click", () => { document.getElementById("cartDrawerOverlay").classList.add("hidden"); document.body.classList.remove("overflow-hidden"); });
     document.getElementById("cartBackdrop").addEventListener("click", () => { document.getElementById("cartDrawerOverlay").classList.add("hidden"); document.body.classList.remove("overflow-hidden"); });
+
+    document.getElementById("reopenSavedReceiptBtn").addEventListener("click", () => {
+      if (lastGeneratedReceipt) renderReceiptModal(lastGeneratedReceipt);
+    });
+
+    document.getElementById("copyAcctBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(MAYBANK_ACCT_NO);
+      showToast(I18N[currentLang].toast_copied);
+    });
 
     document.getElementById("btnPickup").addEventListener("click", () => setOrderType("pickup"));
     document.getElementById("btnDelivery").addEventListener("click", () => setOrderType("delivery"));
