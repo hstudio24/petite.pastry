@@ -17,7 +17,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Petite Pastry | Artisanal Patisserie & Baking Studio — Kota Kinabalu</title>
 
-  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -25,7 +24,6 @@
     rel="stylesheet"
   />
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -56,33 +54,12 @@
     .font-serif-display {
       font-family: "Playfair Display", Georgia, serif;
     }
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #FAF7F2;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #D5C8B8;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #B59A6D;
-    }
     .fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
+      animation: fadeIn 0.22s ease-out forwards;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-    /* Receipt scalloped edge */
-    .receipt-edge {
-      background-image: radial-gradient(circle at 8px 0, transparent 6px, #FFFFFF 6.5px);
-      background-size: 16px 10px;
-      background-repeat: repeat-x;
     }
   </style>
 </head>
@@ -91,42 +68,35 @@
   <!-- Sticky Navigation -->
   <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <!-- Brand -->
       <a href="#" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-full bg-espresso text-cream flex items-center justify-center font-serif-display text-lg font-semibold tracking-tight group-hover:bg-terracotta transition-colors">
+        <div class="w-9 h-9 rounded-full bg-espresso text-cream flex items-center justify-center font-serif-display text-lg font-semibold group-hover:bg-terracotta transition-colors">
           P
         </div>
         <div>
-          <span class="font-serif-display text-lg sm:text-xl font-semibold tracking-tight block leading-none">Petite Pastry</span>
+          <span class="font-serif-display text-lg sm:text-xl font-semibold block leading-none">Petite Pastry</span>
           <span class="text-[10px] uppercase tracking-[0.2em] text-sagegold font-semibold block mt-0.5">T1@Bundusan · KK</span>
         </div>
       </a>
 
-      <!-- Desktop Nav Links -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-espresso/80">
         <a href="#menu" data-i18n="nav_menu" class="hover:text-terracotta transition-colors">Menu & Cakes</a>
         <a href="#workshops" data-i18n="nav_workshops" class="hover:text-terracotta transition-colors">Baking Workshops</a>
+        <a href="#status-lookup" data-i18n="nav_status" class="hover:text-terracotta transition-colors">Check Status</a>
         <a href="#visit" data-i18n="nav_visit" class="hover:text-terracotta transition-colors">Visit & Hours</a>
       </nav>
 
-      <!-- Right Actions: Trilingual Switcher + Cart -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Trilingual Switcher (EN | BM | 中文) -->
-        <div class="inline-flex items-center bg-champagne border border-espresso/10 rounded-full p-0.5 text-xs font-semibold" role="group" aria-label="Language Switcher">
+        <div class="inline-flex items-center bg-champagne border border-espresso/10 rounded-full p-0.5 text-xs font-semibold">
           <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full transition-all bg-espresso text-cream">EN</button>
           <button type="button" data-lang="bm" class="lang-btn px-2.5 py-1 rounded-full transition-all text-espresso/75 hover:text-espresso">BM</button>
           <button type="button" data-lang="zh" class="lang-btn px-2.5 py-1 rounded-full transition-all text-espresso/75 hover:text-espresso">中文</button>
         </div>
 
-        <!-- Desktop Cart Button -->
         <button
           type="button"
           id="desktopCartBtn"
-          class="hidden md:inline-flex items-center gap-2 bg-espresso text-cream hover:bg-terracotta px-4 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm"
+          class="hidden md:inline-flex items-center gap-2 bg-espresso text-cream hover:bg-terracotta px-4 py-2.5 rounded-full text-xs font-semibold transition-all shadow-sm"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-          </svg>
           <span data-i18n="cart_btn">Order Bag</span>
           <span id="desktopCartCount" class="bg-terracotta text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
         </button>
@@ -137,7 +107,6 @@
   <!-- Hero Section -->
   <section class="relative overflow-hidden pt-8 pb-14 sm:pt-14 sm:pb-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-      <!-- Left Copy -->
       <div class="lg:col-span-6 space-y-5">
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-champagne border border-sagegold/30 text-xs font-semibold text-espresso/90">
           <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
@@ -168,55 +137,29 @@
             Join Baking Workshops
           </a>
         </div>
-
-        <!-- Highlights -->
-        <div class="pt-4 grid grid-cols-3 gap-4 border-t border-espresso/10 max-w-md">
-          <div>
-            <p class="font-serif-display text-lg font-semibold text-espresso">100%</p>
-            <p data-i18n="stat_1" class="text-xs text-espresso/65">French Butter</p>
-          </div>
-          <div>
-            <p class="font-serif-display text-lg font-semibold text-espresso">Fresh</p>
-            <p data-i18n="stat_2" class="text-xs text-espresso/65">Baked Daily in KK</p>
-          </div>
-          <div>
-            <p class="font-serif-display text-lg font-semibold text-espresso">4–6 Pax</p>
-            <p data-i18n="stat_3" class="text-xs text-espresso/65">Small-Group Classes</p>
-          </div>
-        </div>
       </div>
 
-      <!-- Right Hero Visual with Compact Studio Signature -->
+      <!-- Right Hero Cake Photo with Minimal Pill Signature -->
       <div class="lg:col-span-6">
-        <div class="relative rounded-3xl overflow-hidden bg-champagne shadow-xl aspect-[4/3] sm:aspect-[5/4] border border-espresso/10">
+        <div class="relative rounded-3xl overflow-hidden bg-champagne shadow-lg aspect-[4/3] sm:aspect-[5/4] border border-espresso/10">
           <img
             src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85"
             alt="Signature Artisanal Cake at Petite Pastry Kota Kinabalu"
             class="w-full h-full object-cover object-center"
             onerror="this.src='https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1200&q=85'"
           />
-          <!-- Subtle bottom edge vignette only -->
-          <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-espresso/35 to-transparent pointer-events-none"></div>
-
-          <!-- Compact Corner Studio Signature (Leaves >85% of cake unobstructed) -->
-          <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 bg-cream/95 backdrop-blur-md border border-espresso/10 rounded-xl p-2.5 sm:p-3 max-w-[190px] sm:max-w-[220px] shadow-md">
-            <div class="flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>
-              <p class="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-sagegold font-bold truncate">T1@Bundusan Studio</p>
-            </div>
-            <p data-i18n="hero_sig_title" class="font-serif-display text-xs sm:text-sm font-semibold text-espresso leading-tight mt-0.5">
-              Signature Entremets & Custom Cakes
-            </p>
-          </div>
+          <!-- Minimal, low-profile corner pill so the cake visual stays unobstructed -->
+          <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-cream/85 backdrop-blur-xs border border-espresso/10 text-[10px] font-medium tracking-wide text-espresso/85">
+            T1@Bundusan · Petite Pastry
+          </span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Menu & Custom Cake Catalog -->
+  <!-- Menu & Custom Cake Catalog -->
   <section id="menu" class="py-14 sm:py-20 border-t border-espresso/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <!-- Section Header -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
         <div>
           <span data-i18n="menu_eyebrow" class="text-xs uppercase tracking-[0.2em] text-terracotta font-bold">Curated Patisserie Menu</span>
@@ -225,31 +168,19 @@
           </h2>
         </div>
 
-        <!-- Category Filter Tabs -->
         <div id="categoryTabs" class="flex flex-wrap gap-2">
-          <button type="button" data-cat="all" data-i18n="tab_all" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-cream transition-all">
-            All Creations
-          </button>
-          <button type="button" data-cat="cakes" data-i18n="tab_cakes" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-espresso hover:bg-espresso/10 transition-all">
-            Whole Cakes
-          </button>
-          <button type="button" data-cat="pastries" data-i18n="tab_pastries" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-espresso hover:bg-espresso/10 transition-all">
-            Daily Pastries & Tarts
-          </button>
-          <button type="button" data-cat="gifts" data-i18n="tab_gifts" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-espresso hover:bg-espresso/10 transition-all">
-            Festive Gift Boxes
-          </button>
+          <button type="button" data-cat="all" data-i18n="tab_all" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-cream transition-all">All Creations</button>
+          <button type="button" data-cat="cakes" data-i18n="tab_cakes" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-espresso hover:bg-espresso/10 transition-all">Whole Cakes</button>
+          <button type="button" data-cat="pastries" data-i18n="tab_pastries" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-espresso hover:bg-espresso/10 transition-all">Daily Pastries & Tarts</button>
+          <button type="button" data-cat="gifts" data-i18n="tab_gifts" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-espresso hover:bg-espresso/10 transition-all">Festive Gift Boxes</button>
         </div>
       </div>
 
-      <!-- Product Grid -->
-      <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-        <!-- Populated dynamically by JS -->
-      </div>
+      <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
     </div>
   </section>
 
-  <!-- Hands-On Baking Workshops Section -->
+  <!-- Hands-On Baking Workshops -->
   <section id="workshops" class="py-14 sm:py-20 bg-champagne/60 border-t border-espresso/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="max-w-2xl mb-10">
@@ -258,12 +189,45 @@
           Hands-On Baking Workshops
         </h2>
         <p data-i18n="ws_sub" class="text-sm sm:text-base text-espresso/75 mt-2.5 leading-relaxed">
-          Learn French pastry techniques in our cozy T1@Bundusan studio. All premium ingredients, tools, recipe booklets, and take-home boxes are provided.
+          Learn French pastry techniques in our cozy T1@Bundusan studio. All ingredients, tools, recipe booklets, and take-home boxes included.
         </p>
       </div>
 
-      <div id="workshopGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
-        <!-- Populated dynamically by JS -->
+      <div id="workshopGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7"></div>
+    </div>
+  </section>
+
+  <!-- Transaction Status Checker Section -->
+  <section id="status-lookup" class="py-12 sm:py-16 border-t border-espresso/10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="p-6 sm:p-8 rounded-3xl bg-white border border-espresso/10 shadow-2xs space-y-4">
+        <div>
+          <span data-i18n="status_eyebrow" class="text-xs uppercase tracking-[0.2em] text-terracotta font-bold">Order & Payment Tracker</span>
+          <h2 data-i18n="status_title" class="font-serif-display text-2xl sm:text-3xl font-semibold text-espresso mt-1">
+            Check Transaction Status
+          </h2>
+          <p data-i18n="status_sub" class="text-xs sm:text-sm text-espresso/70 mt-1">
+            Enter a Transaction ID (e.g. <span class="font-mono font-semibold">PP-20261209-4821</span>) to verify payment & order progress.
+          </p>
+        </div>
+
+        <form id="statusLookupForm" class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            type="text"
+            id="lookupTxInput"
+            placeholder="PP-20261209-XXXX"
+            class="flex-1 px-4 py-2.5 rounded-xl bg-cream border border-espresso/15 font-mono text-sm focus:outline-none focus:border-terracotta"
+          />
+          <button
+            type="submit"
+            data-i18n="status_btn"
+            class="px-5 py-2.5 rounded-xl bg-espresso hover:bg-terracotta text-cream text-xs font-bold uppercase tracking-wider transition-colors"
+          >
+            Check Status
+          </button>
+        </form>
+
+        <div id="statusResultBox" class="hidden p-4 rounded-2xl bg-champagne/75 border border-espresso/10 text-xs space-y-2 fade-in"></div>
       </div>
     </div>
   </section>
@@ -279,22 +243,12 @@
         <p data-i18n="footer_desc" class="text-sm text-cream/75 leading-relaxed max-w-sm">
           Artisanal French-inspired patisserie, bespoke celebration cakes, and intimate baking studio in Kota Kinabalu, Sabah.
         </p>
-        <div class="pt-2 flex items-center gap-3">
-          <a
-            href="https://instagram.com/petitepastry_kk"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-cream/10 hover:bg-terracotta text-xs font-semibold transition-colors"
-          >
-            <span>Instagram @petitepastry_kk</span>
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <a href="https://instagram.com/petitepastry_kk" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-cream/10 hover:bg-terracotta text-xs font-semibold transition-colors">
+            Instagram @petitepastry_kk
           </a>
-          <a
-            href="https://wa.me/60178119592"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-cream/10 hover:bg-terracotta text-xs font-semibold transition-colors"
-          >
-            <span>WhatsApp 017-811 9592</span>
+          <a href="https://wa.me/60178119592" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-cream/10 hover:bg-terracotta text-xs font-semibold transition-colors">
+            WhatsApp 017-811 9592
           </a>
         </div>
       </div>
@@ -323,12 +277,12 @@
     </div>
   </footer>
 
-  <!-- Mobile Floating Bottom Order Bar -->
+  <!-- Mobile Floating Bar -->
   <div id="mobileFloatingBar" class="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-cream/95 backdrop-blur-md border-t border-espresso/15 shadow-lg">
     <button
       type="button"
       id="mobileCartBtn"
-      class="w-full flex items-center justify-between bg-espresso text-cream px-4 py-3 rounded-2xl text-sm font-semibold shadow-sm active:scale-[0.99] transition-transform"
+      class="w-full flex items-center justify-between bg-espresso text-cream px-4 py-3 rounded-2xl text-sm font-semibold"
     >
       <div class="flex items-center gap-2.5">
         <span id="mobileCartCount" class="bg-terracotta text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
@@ -341,222 +295,131 @@
     </button>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div
     id="toast"
     class="fixed top-20 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-espresso text-cream px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 border border-sagegold/30"
   >
     <span class="w-2 h-2 rounded-full bg-terracotta"></span>
-    <span id="toastMsg">Added to order bag</span>
+    <span id="toastMsg">Added</span>
   </div>
 
-  <!-- Slide-Over WhatsApp Order Builder & Payment Drawer -->
+  <!-- Slide-Over Cart & Payment Drawer -->
   <div id="cartDrawerOverlay" class="fixed inset-0 z-50 hidden">
-    <div id="cartBackdrop" class="fixed inset-0 bg-espresso/50 backdrop-blur-xs transition-opacity"></div>
+    <div id="cartBackdrop" class="fixed inset-0 bg-espresso/50 backdrop-blur-xs"></div>
 
     <aside class="fixed inset-y-0 right-0 w-full max-w-md bg-cream shadow-2xl flex flex-col z-10 border-l border-espresso/10">
-      <!-- Drawer Header -->
       <div class="px-5 py-4 bg-champagne/80 border-b border-espresso/10 flex items-center justify-between">
         <div>
           <h3 data-i18n="drawer_title" class="font-serif-display text-xl font-semibold text-espresso">Your Order Bag</h3>
           <p data-i18n="drawer_sub" class="text-xs text-espresso/65">Review items, choose fulfillment & pay</p>
         </div>
-        <button
-          type="button"
-          id="closeCartBtn"
-          aria-label="Close Order Bag"
-          class="w-9 h-9 rounded-full bg-cream border border-espresso/10 flex items-center justify-center text-espresso hover:bg-espresso hover:text-cream transition-colors"
-        >
+        <button type="button" id="closeCartBtn" class="w-9 h-9 rounded-full bg-cream border border-espresso/10 flex items-center justify-center text-espresso hover:bg-espresso hover:text-cream transition-colors">
           ✕
         </button>
       </div>
 
-      <!-- Scrollable Cart Items + Checkout Form -->
-      <div class="flex-1 overflow-y-auto p-5 space-y-6">
-        <!-- Cart Items List -->
-        <div id="cartItemsContainer" class="space-y-3">
-          <!-- Populated dynamically -->
-        </div>
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <div id="cartItemsContainer" class="space-y-3"></div>
 
-        <!-- Order & Payment Form (Visible when cart has items) -->
         <div id="checkoutFormSection" class="space-y-4 pt-4 border-t border-espresso/10 hidden">
-          <!-- Customer Name -->
           <div>
-            <label for="custName" data-i18n="label_name" class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-1.5">
-              Customer Name *
-            </label>
-            <input
-              type="text"
-              id="custName"
-              placeholder="e.g. Sarah Lim"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-terracotta"
-            />
+            <label for="custName" data-i18n="label_name" class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-1.5">Customer Name *</label>
+            <input type="text" id="custName" placeholder="e.g. Sarah Lim" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-terracotta" />
           </div>
 
-          <!-- Order Type Toggle (Self-Pickup vs Delivery) -->
           <div>
-            <label data-i18n="label_order_type" class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-1.5">
-              Order Type
-            </label>
+            <label data-i18n="label_order_type" class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-1.5">Order Type</label>
             <div class="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                id="btnPickup"
-                class="order-type-btn py-2.5 px-3 rounded-xl border text-xs font-semibold text-center transition-all bg-espresso text-cream border-espresso"
-              >
+              <button type="button" id="btnPickup" class="order-type-btn py-2.5 px-3 rounded-xl border text-xs font-semibold text-center transition-all bg-espresso text-cream border-espresso">
                 <span data-i18n="opt_pickup">Self-Pickup @ Bundusan</span>
               </button>
-              <button
-                type="button"
-                id="btnDelivery"
-                class="order-type-btn py-2.5 px-3 rounded-xl border text-xs font-semibold text-center transition-all bg-white text-espresso border-espresso/15 hover:border-espresso/40 relative"
-              >
+              <button type="button" id="btnDelivery" class="order-type-btn py-2.5 px-3 rounded-xl border text-xs font-semibold text-center transition-all bg-white text-espresso border-espresso/15 hover:border-espresso/40">
                 <span data-i18n="opt_delivery">KK Delivery</span>
-                <span id="deliveryComingSoonBadge" class="hidden ml-1 px-1.5 py-0.5 text-[9px] uppercase rounded-full bg-sagegold/20 text-espresso font-bold">
-                  Coming Soon
-                </span>
+                <span id="deliveryComingSoonBadge" class="hidden ml-1 px-1.5 py-0.5 text-[9px] uppercase rounded-full bg-sagegold/20 text-espresso font-bold">Coming Soon</span>
               </button>
             </div>
-            <!-- Delivery Helper Note -->
             <p id="deliveryNote" data-i18n="delivery_note" class="hidden mt-2 text-[11px] text-terracotta font-medium bg-terracotta/10 px-3 py-2 rounded-lg border border-terracotta/20">
               Delivery via GrabExpress / Lalamove (KK Area) — prepaid via DuitNow QR.
             </p>
           </div>
 
-          <!-- Preferred Date & Time -->
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label for="orderDate" data-i18n="label_date" class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-1.5">
-                Preferred Date *
-              </label>
-              <input
-                type="date"
-                id="orderDate"
-                class="w-full px-3 py-2 rounded-xl bg-white border border-espresso/15 text-xs font-medium focus:outline-none focus:border-terracotta"
-              />
+              <label for="orderDate" data-i18n="label_date" class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-1.5">Preferred Date *</label>
+              <input type="date" id="orderDate" class="w-full px-3 py-2 rounded-xl bg-white border border-espresso/15 text-xs font-medium focus:outline-none focus:border-terracotta" />
             </div>
             <div>
-              <label for="orderTime" data-i18n="label_time" class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-1.5">
-                Preferred Time *
-              </label>
-              <input
-                type="time"
-                id="orderTime"
-                value="14:00"
-                class="w-full px-3 py-2 rounded-xl bg-white border border-espresso/15 text-xs font-medium focus:outline-none focus:border-terracotta"
-              />
+              <label for="orderTime" data-i18n="label_time" class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-1.5">Preferred Time *</label>
+              <input type="time" id="orderTime" value="14:00" class="w-full px-3 py-2 rounded-xl bg-white border border-espresso/15 text-xs font-medium focus:outline-none focus:border-terracotta" />
             </div>
           </div>
 
-          <!-- Cake Message / Notes -->
           <div>
-            <label for="orderNotes" data-i18n="label_notes" class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-1.5">
-              Cake Inscription / Notes
-            </label>
-            <input
-              type="text"
-              id="orderNotes"
-              placeholder="e.g. Happy Birthday Sarah, less sweet"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-terracotta"
-            />
+            <label for="orderNotes" data-i18n="label_notes" class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-1.5">Cake Inscription / Notes</label>
+            <input type="text" id="orderNotes" placeholder="e.g. Happy Birthday Sarah" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-terracotta" />
           </div>
 
-          <!-- Payment Method Radio Selector -->
-          <div class="pt-1">
-            <label data-i18n="label_payment" class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-2">
-              Payment Method
-            </label>
-            <div class="space-y-2">
-              <!-- Option 1: DuitNow QR / Bank Transfer -->
-              <label
-                id="payDuitNowLabel"
-                class="flex items-start gap-3 p-3 rounded-xl border border-terracotta bg-white cursor-pointer transition-all"
-              >
-                <input
-                  type="radio"
-                  name="paymentMethod"
-                  id="radioDuitNow"
-                  value="duitnow"
-                  checked
-                  class="mt-0.5 accent-[#C87D6B]"
-                />
-                <div class="flex-1">
-                  <span data-i18n="pay_duitnow" class="block text-xs font-bold text-espresso">
-                    DuitNow QR / Bank Transfer (Instant Receipt)
-                  </span>
-                  <span data-i18n="pay_duitnow_sub" class="block text-[11px] text-espresso/65 mt-0.5">
-                    Scan QR & generate official receipt with Transaction ID
-                  </span>
-                </div>
-              </label>
+          <!-- Payment Method Selector -->
+          <div class="pt-1 space-y-2">
+            <label data-i18n="label_payment" class="block text-xs font-bold uppercase tracking-wider text-espresso/80">Payment Method</label>
 
-              <!-- Expandable DuitNow QR Card -->
-              <div id="duitNowCard" class="p-3.5 rounded-2xl bg-champagne/85 border border-sagegold/35 space-y-2.5 fade-in">
-                <div class="flex items-center gap-3.5">
-                  <!-- Clean Sample DuitNow QR Graphic -->
-                  <div class="w-20 h-20 rounded-xl bg-white p-1.5 border border-espresso/10 shrink-0 flex flex-col items-center justify-center shadow-2xs">
-                    <svg viewBox="0 0 64 64" class="w-full h-full text-espresso" fill="currentColor">
-                      <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
-                      <rect x="9" y="9" width="8" height="8"/>
-                      <rect x="42" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
-                      <rect x="47" y="9" width="8" height="8"/>
-                      <rect x="4" y="42" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
-                      <rect x="9" y="47" width="8" height="8"/>
-                      <rect x="28" y="6" width="4" height="4"/>
-                      <rect x="28" y="14" width="8" height="4"/>
-                      <rect x="6" y="28" width="8" height="4"/>
-                      <rect x="18" y="28" width="10" height="4"/>
-                      <rect x="32" y="26" width="6" height="6" fill="#C87D6B"/>
-                      <rect x="42" y="28" width="8" height="4"/>
-                      <rect x="54" y="28" width="6" height="8"/>
-                      <rect x="28" y="38" width="4" height="10"/>
-                      <rect x="36" y="42" width="10" height="4"/>
-                      <rect x="50" y="42" width="10" height="4"/>
-                      <rect x="28" y="52" width="12" height="8"/>
-                      <rect x="44" y="52" width="6" height="8"/>
-                      <rect x="54" y="50" width="6" height="10"/>
-                    </svg>
-                  </div>
-                  <div class="text-xs space-y-1">
-                    <span class="inline-block px-2 py-0.5 rounded-full bg-[#ED2C67]/10 text-[#ED2C67] font-bold text-[10px]">
-                      DuitNow QR · Malaysia
-                    </span>
-                    <p class="font-bold text-espresso">PETITE PASTRY STUDIO</p>
-                    <p class="text-[11px] text-espresso/75">Maybank · 5101 4489 2210</p>
-                    <p data-i18n="qr_instruction" class="text-[11px] text-espresso/70 leading-snug">
-                      Complete transfer, then tap below to generate your official receipt & share slip on WhatsApp.
-                    </p>
-                  </div>
+            <label id="payDuitNowLabel" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta bg-white cursor-pointer">
+              <input type="radio" name="paymentMethod" id="radioDuitNow" value="duitnow" checked class="mt-0.5 accent-[#C87D6B]" />
+              <div>
+                <span data-i18n="pay_duitnow" class="block text-xs font-bold text-espresso">DuitNow QR / Bank Transfer</span>
+                <span data-i18n="pay_duitnow_sub" class="block text-[11px] text-espresso/65 mt-0.5">Confirm payment below to unlock receipt generation</span>
+              </div>
+            </label>
+
+            <div id="duitNowCard" class="p-3.5 rounded-2xl bg-champagne/85 border border-sagegold/35 space-y-3 fade-in">
+              <div class="flex items-center gap-3.5">
+                <div class="w-16 h-16 rounded-xl bg-white p-1.5 border border-espresso/10 shrink-0 flex items-center justify-center">
+                  <svg viewBox="0 0 64 64" class="w-full h-full text-espresso" fill="currentColor">
+                    <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <rect x="9" y="9" width="8" height="8"/>
+                    <rect x="42" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <rect x="47" y="9" width="8" height="8"/>
+                    <rect x="4" y="42" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <rect x="9" y="47" width="8" height="8"/>
+                    <rect x="28" y="10" width="8" height="8"/>
+                    <rect x="28" y="28" width="8" height="8" fill="#C87D6B"/>
+                    <rect x="44" y="44" width="14" height="14"/>
+                  </svg>
+                </div>
+                <div class="text-xs space-y-0.5">
+                  <p class="font-bold text-espresso">PETITE PASTRY STUDIO</p>
+                  <p class="text-[11px] text-espresso/75">Maybank · 5101 4489 2210</p>
+                  <p data-i18n="qr_instruction" class="text-[11px] text-espresso/70 leading-snug">
+                    Transfer total, then check confirmation below to enable receipt generation.
+                  </p>
                 </div>
               </div>
 
-              <!-- Option 2: Pay at Counter (Self-Pickup Only) -->
-              <label
-                id="payCounterLabel"
-                class="flex items-start gap-3 p-3 rounded-xl border border-espresso/15 bg-white cursor-pointer transition-all"
-              >
+              <!-- Payment Confirmation Gate (Required before generating Paid Receipt) -->
+              <label class="flex items-center gap-2.5 pt-2 border-t border-espresso/10 cursor-pointer">
                 <input
-                  type="radio"
-                  name="paymentMethod"
-                  id="radioCounter"
-                  value="counter"
-                  class="mt-0.5 accent-[#C87D6B]"
+                  type="checkbox"
+                  id="paidConfirmCheckbox"
+                  class="w-4 h-4 rounded accent-[#C87D6B] cursor-pointer"
                 />
-                <div class="flex-1">
-                  <span data-i18n="pay_counter" class="block text-xs font-bold text-espresso">
-                    Pay at Counter (Self-Pickup Only)
-                  </span>
-                  <span data-i18n="pay_counter_sub" class="block text-[11px] text-espresso/65 mt-0.5">
-                    Pay via cash, card, or QR upon collection at T1@Bundusan
-                  </span>
-                </div>
+                <span data-i18n="checkbox_paid_confirm" class="text-xs font-semibold text-espresso">
+                  I have completed the DuitNow transfer
+                </span>
               </label>
             </div>
+
+            <label id="payCounterLabel" class="flex items-start gap-3 p-3 rounded-xl border border-espresso/15 bg-white cursor-pointer">
+              <input type="radio" name="paymentMethod" id="radioCounter" value="counter" class="mt-0.5 accent-[#C87D6B]" />
+              <div>
+                <span data-i18n="pay_counter" class="block text-xs font-bold text-espresso">Pay at Counter (Self-Pickup Only)</span>
+                <span data-i18n="pay_counter_sub" class="block text-[11px] text-espresso/65 mt-0.5">Pay when collecting at T1@Bundusan</span>
+              </div>
+            </label>
           </div>
         </div>
       </div>
 
-      <!-- Drawer Footer: Subtotal + Complete Payment / Generate Receipt CTA -->
       <div id="drawerFooter" class="p-5 bg-champagne/90 border-t border-espresso/10 space-y-3 hidden">
         <div class="flex items-center justify-between text-sm">
           <span data-i18n="subtotal_label" class="font-medium text-espresso/75">Total Amount</span>
@@ -566,603 +429,241 @@
         <button
           type="button"
           id="completeOrderBtn"
-          class="w-full py-3.5 px-5 rounded-2xl bg-espresso hover:bg-terracotta text-cream text-sm font-semibold transition-all shadow-md flex items-center justify-center gap-2"
+          disabled
+          class="w-full py-3.5 px-5 rounded-2xl bg-espresso text-cream text-sm font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:enabled:bg-terracotta"
         >
-          <span id="completeOrderBtnText" data-i18n="btn_complete_paid">I've Paid — Generate Official Receipt</span>
+          <span id="completeOrderBtnText" data-i18n="btn_complete_paid">Generate Official Receipt</span>
         </button>
       </div>
     </aside>
   </div>
 
-  <!-- Official Post-Payment Receipt Modal (With Transaction ID, Save Image & Share) -->
+  <!-- Official Receipt Modal -->
   <div id="receiptModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-espresso/65 backdrop-blur-xs overflow-y-auto">
-    <div class="relative w-full max-w-md my-auto fade-in">
-      <!-- Receipt Card -->
-      <div class="bg-white rounded-t-3xl shadow-2xl overflow-hidden border border-espresso/10">
-        <!-- Top Status Banner -->
-        <div class="bg-espresso text-cream px-6 py-5 text-center relative">
-          <button
-            type="button"
-            id="closeReceiptBtn"
-            aria-label="Close Receipt"
-            class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream/10 hover:bg-terracotta text-cream flex items-center justify-center text-xs transition-colors"
-          >
-            ✕
-          </button>
+    <div class="relative w-full max-w-md my-auto fade-in bg-white rounded-3xl shadow-2xl overflow-hidden border border-espresso/10">
+      <div class="bg-espresso text-cream px-6 py-5 text-center relative">
+        <button type="button" id="closeReceiptBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream/10 hover:bg-terracotta text-cream text-xs">✕</button>
+        <span id="receiptBadgeStatus" class="inline-block px-3 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-[10px] font-bold uppercase tracking-widest">
+          PAID (DUITNOW QR)
+        </span>
+        <h3 data-i18n="receipt_heading" class="font-serif-display text-2xl font-semibold mt-1">Official E-Receipt</h3>
+        <p class="text-xs text-cream/70 mt-0.5">Petite Pastry · T1@Bundusan, KK</p>
+      </div>
 
-          <div class="w-11 h-11 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center mx-auto mb-2.5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
+      <div class="p-6 space-y-4 text-xs">
+        <div class="p-3.5 rounded-2xl bg-cream border border-espresso/10 flex items-center justify-between gap-2">
+          <div>
+            <span data-i18n="receipt_tx_label" class="block text-[10px] uppercase tracking-wider text-espresso/60 font-bold">Transaction ID</span>
+            <span id="receiptTxId" class="font-mono text-sm font-bold text-espresso">PP-20261209-0000</span>
           </div>
-          <span id="receiptBadgeStatus" class="inline-block px-3 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-[10px] font-bold uppercase tracking-widest">
-            Payment Recorded
-          </span>
-          <h3 data-i18n="receipt_heading" class="font-serif-display text-2xl font-semibold mt-1">Official E-Receipt</h3>
-          <p class="text-xs text-cream/70 mt-0.5">Petite Pastry · T1@Bundusan, Kota Kinabalu</p>
+          <button type="button" id="copyTxBtn" class="px-2.5 py-1.5 rounded-lg bg-white border border-espresso/15 hover:border-terracotta text-[11px] font-semibold">
+            Copy ID
+          </button>
         </div>
 
-        <!-- Receipt Body -->
-        <div class="p-6 space-y-4 text-xs">
-          <!-- Transaction ID & Timestamp Box -->
-          <div class="p-3.5 rounded-2xl bg-cream border border-espresso/10 flex items-center justify-between gap-2">
-            <div>
-              <span data-i18n="receipt_tx_label" class="block text-[10px] uppercase tracking-wider text-espresso/60 font-bold">
-                Transaction ID
-              </span>
-              <span id="receiptTxId" class="font-mono text-sm font-bold text-espresso tracking-tight">
-                PP-20261209-0000
-              </span>
-            </div>
-            <button
-              type="button"
-              id="copyTxBtn"
-              class="px-2.5 py-1.5 rounded-lg bg-white border border-espresso/15 hover:border-terracotta text-[11px] font-semibold text-espresso transition-colors"
-            >
-              Copy ID
+        <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 pb-3.5 border-b border-dashed border-espresso/20">
+          <div>
+            <span class="block text-[10px] uppercase text-espresso/55 font-semibold">Customer</span>
+            <span id="receiptCustName" class="font-bold text-espresso">—</span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase text-espresso/55 font-semibold">Date & Time</span>
+            <span id="receiptDateTime" class="font-bold text-espresso">—</span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase text-espresso/55 font-semibold">Fulfillment</span>
+            <span id="receiptFulfillment" class="font-bold text-espresso">—</span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase text-espresso/55 font-semibold">Payment</span>
+            <span id="receiptPayment" class="font-bold text-terracotta">—</span>
+          </div>
+        </div>
+
+        <div id="receiptItemsList" class="space-y-2"></div>
+
+        <div class="pt-3 border-t border-espresso/15 flex items-center justify-between">
+          <span class="text-sm font-bold text-espresso">Total</span>
+          <span id="receiptGrandTotal" class="font-serif-display text-2xl font-bold text-espresso">RM 0.00</span>
+        </div>
+
+        <div class="pt-2 space-y-2.5">
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="saveReceiptImgBtn" class="py-3 px-3 rounded-xl bg-champagne hover:bg-espresso hover:text-cream text-espresso border border-espresso/15 font-semibold text-xs transition-all">
+              <span data-i18n="btn_save_receipt">Save Receipt</span>
+            </button>
+            <button type="button" id="shareReceiptBtn" class="py-3 px-3 rounded-xl bg-champagne hover:bg-espresso hover:text-cream text-espresso border border-espresso/15 font-semibold text-xs transition-all">
+              <span data-i18n="btn_share_receipt">Share Receipt</span>
             </button>
           </div>
-
-          <!-- Customer & Fulfillment Meta -->
-          <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 pb-3.5 border-b border-dashed border-espresso/20">
-            <div>
-              <span class="block text-[10px] uppercase text-espresso/55 font-semibold">Customer</span>
-              <span id="receiptCustName" class="font-bold text-espresso">—</span>
-            </div>
-            <div>
-              <span class="block text-[10px] uppercase text-espresso/55 font-semibold">Date & Time</span>
-              <span id="receiptDateTime" class="font-bold text-espresso">—</span>
-            </div>
-            <div>
-              <span class="block text-[10px] uppercase text-espresso/55 font-semibold">Fulfillment</span>
-              <span id="receiptFulfillment" class="font-bold text-espresso">—</span>
-            </div>
-            <div>
-              <span class="block text-[10px] uppercase text-espresso/55 font-semibold">Payment</span>
-              <span id="receiptPayment" class="font-bold text-terracotta">—</span>
-            </div>
-          </div>
-
-          <!-- Itemized List -->
-          <div>
-            <span class="block text-[10px] uppercase tracking-wider text-espresso/55 font-bold mb-2">Order Summary</span>
-            <div id="receiptItemsList" class="space-y-2">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-
-          <!-- Notes (if any) -->
-          <div id="receiptNotesBox" class="hidden p-2.5 rounded-xl bg-champagne/70 text-[11px] text-espresso/85">
-            <span class="font-bold">Notes:</span> <span id="receiptNotesText"></span>
-          </div>
-
-          <!-- Grand Total -->
-          <div class="pt-3 border-t border-espresso/15 flex items-center justify-between">
-            <span class="text-sm font-bold text-espresso">Total Paid / Due</span>
-            <span id="receiptGrandTotal" class="font-serif-display text-2xl font-bold text-espresso">RM 0.00</span>
-          </div>
-
-          <!-- Action Buttons: Save Receipt Image + Share + Send WhatsApp -->
-          <div class="pt-2 space-y-2.5">
-            <div class="grid grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                id="saveReceiptImgBtn"
-                class="py-3 px-3 rounded-xl bg-champagne hover:bg-espresso hover:text-cream text-espresso border border-espresso/15 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                <span data-i18n="btn_save_receipt">Save Receipt</span>
-              </button>
-
-              <button
-                type="button"
-                id="shareReceiptBtn"
-                class="py-3 px-3 rounded-xl bg-champagne hover:bg-espresso hover:text-cream text-espresso border border-espresso/15 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                </svg>
-                <span data-i18n="btn_share_receipt">Share Receipt</span>
-              </button>
-            </div>
-
-            <a
-              id="sendWhatsAppFinalBtn"
-              href="https://wa.me/60178119592"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-all"
-            >
-              <span data-i18n="btn_send_wa">Send Receipt & Slip to WhatsApp (017-811 9592)</span>
-            </a>
-          </div>
+          <a id="sendWhatsAppFinalBtn" href="https://wa.me/60178119592" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs flex items-center justify-center transition-all">
+            <span data-i18n="btn_send_wa">Send Receipt to WhatsApp (017-811 9592)</span>
+          </a>
         </div>
       </div>
-      <!-- Scalloped bottom receipt edge -->
-      <div class="h-3 receipt-edge"></div>
     </div>
   </div>
 
-  <!-- Hidden Canvas for Generating Downloadable PNG Receipt -->
-  <canvas id="receiptCanvas" width="720" height="1080" class="hidden"></canvas>
+  <canvas id="receiptCanvas" width="720" height="960" class="hidden"></canvas>
 
-  <!-- Main Application Script -->
   <script>
-    // =========================================================================
-    // TOP-LEVEL CONFIGURATION VARIABLE
-    // Set to false to disable KK Delivery and display a "Coming Soon" badge.
-    // =========================================================================
     const DELIVERY_ENABLED = true;
-
     const WHATSAPP_NUMBER = "60178119592";
 
-    // =========================================================================
-    // TRILINGUAL DICTIONARY (EN | BM | 中文)
-    // =========================================================================
     const I18N = {
       en: {
-        nav_menu: "Menu & Cakes",
-        nav_workshops: "Baking Workshops",
-        nav_visit: "Visit & Hours",
-        cart_btn: "Order Bag",
-        hero_badge: "Artisanal Patisserie & Studio · Kota Kinabalu",
+        nav_menu: "Menu & Cakes", nav_workshops: "Baking Workshops", nav_status: "Check Status", nav_visit: "Visit & Hours",
+        cart_btn: "Order Bag", hero_badge: "Artisanal Patisserie & Studio · Kota Kinabalu",
         hero_title: "French Patisserie Craft, Baked Fresh in Bundusan.",
         hero_sub: "Delicate entremets, custom celebration cakes, flaky viennoiserie, and intimate hands-on baking workshops crafted daily with French butter and Sabah hospitality.",
-        hero_cta_menu: "Order Custom Cakes & Bakes",
-        hero_cta_workshop: "Join Baking Workshops",
-        stat_1: "French Butter",
-        stat_2: "Baked Daily in KK",
-        stat_3: "4–6 Pax Classes",
-        hero_sig_title: "Signature Entremets & Custom Cakes",
-        menu_eyebrow: "Curated Patisserie Menu",
-        menu_title: "Custom Cakes & Daily Bakes",
-        tab_all: "All Creations",
-        tab_cakes: "Whole Cakes",
-        tab_pastries: "Daily Pastries & Tarts",
-        tab_gifts: "Festive Gift Boxes",
-        add_btn: "Add to Order",
-        ws_eyebrow: "Bundusan Baking Studio",
-        ws_title: "Hands-On Baking Workshops",
-        ws_sub: "Learn French pastry techniques in our cozy T1@Bundusan studio. All premium ingredients, tools, recipe booklets, and take-home boxes are provided.",
-        reserve_btn: "Reserve Seat (Add to Order)",
-        footer_desc: "Artisanal French-inspired patisserie, bespoke celebration cakes, and intimate baking studio in Kota Kinabalu, Sabah.",
-        footer_loc_title: "Studio Location",
-        footer_hours_title: "Opening Hours",
+        hero_cta_menu: "Order Custom Cakes & Bakes", hero_cta_workshop: "Join Baking Workshops",
+        menu_eyebrow: "Curated Patisserie Menu", menu_title: "Custom Cakes & Daily Bakes",
+        tab_all: "All Creations", tab_cakes: "Whole Cakes", tab_pastries: "Daily Pastries & Tarts", tab_gifts: "Festive Gift Boxes",
+        add_btn: "Add to Order", ws_eyebrow: "Bundusan Baking Studio", ws_title: "Hands-On Baking Workshops",
+        ws_sub: "Learn French pastry techniques in our cozy T1@Bundusan studio. All ingredients, tools, recipe booklets, and take-home boxes included.",
+        reserve_btn: "Reserve Seat", status_eyebrow: "Order & Payment Tracker", status_title: "Check Transaction Status",
+        status_sub: "Enter a Transaction ID (e.g. PP-20261209-4821) to verify payment & order progress.",
+        status_btn: "Check Status", footer_desc: "Artisanal French-inspired patisserie and baking studio in Kota Kinabalu, Sabah.",
+        footer_loc_title: "Studio Location", footer_hours_title: "Opening Hours",
         footer_hours_text: "Tue – Sun: 10:00 AM – 7:00 PM\nMonday: Closed (Prep & Private Classes)",
-        drawer_title: "Your Order Bag",
-        drawer_sub: "Review items, choose fulfillment & pay",
-        empty_cart: "Your order bag is empty. Add cakes, pastries, or a workshop seat to begin.",
-        label_name: "Customer Name *",
-        label_order_type: "Order Type",
-        opt_pickup: "Self-Pickup @ Bundusan",
-        opt_delivery: "KK Delivery",
-        coming_soon: "Coming Soon",
+        drawer_title: "Your Order Bag", drawer_sub: "Review items, choose fulfillment & pay",
+        empty_cart: "Your order bag is empty.", label_name: "Customer Name *", label_order_type: "Order Type",
+        opt_pickup: "Self-Pickup @ Bundusan", opt_delivery: "KK Delivery", coming_soon: "Coming Soon",
         delivery_note: "Delivery via GrabExpress / Lalamove (KK Area) — prepaid via DuitNow QR.",
-        label_date: "Preferred Date *",
-        label_time: "Preferred Time *",
-        label_notes: "Cake Inscription / Notes",
-        label_payment: "Payment Method",
-        pay_duitnow: "DuitNow QR / Bank Transfer (Instant Receipt)",
-        pay_duitnow_sub: "Scan QR & generate official receipt with Transaction ID",
-        qr_instruction: "Complete transfer, then tap below to generate your official receipt & share slip on WhatsApp.",
-        pay_counter: "Pay at Counter (Self-Pickup Only)",
-        pay_counter_sub: "Pay via cash, card, or QR upon collection at T1@Bundusan",
-        subtotal_label: "Total Amount",
-        btn_complete_paid: "I've Paid — Generate Official Receipt",
-        btn_complete_counter: "Confirm Pickup Order & Receipt",
-        receipt_heading: "Official E-Receipt",
-        receipt_tx_label: "Transaction ID",
-        btn_save_receipt: "Save Receipt",
-        btn_share_receipt: "Share Receipt",
-        btn_send_wa: "Send Receipt & Slip to WhatsApp (017-811 9592)",
-        toast_added: "Added to order bag",
-        toast_saved: "Receipt image downloaded!",
-        toast_copied: "Copied to clipboard!",
-        err_name: "Please enter your name before generating the receipt."
+        label_date: "Preferred Date *", label_time: "Preferred Time *", label_notes: "Cake Inscription / Notes",
+        label_payment: "Payment Method", pay_duitnow: "DuitNow QR / Bank Transfer",
+        pay_duitnow_sub: "Confirm payment below to unlock receipt generation",
+        qr_instruction: "Transfer total, then check confirmation below to enable receipt generation.",
+        checkbox_paid_confirm: "I have completed the DuitNow transfer",
+        pay_counter: "Pay at Counter (Self-Pickup Only)", pay_counter_sub: "Pay when collecting at T1@Bundusan",
+        subtotal_label: "Total Amount", btn_complete_paid: "Generate Official Receipt",
+        btn_complete_counter: "Confirm Order & Generate Receipt", receipt_heading: "Official E-Receipt",
+        receipt_tx_label: "Transaction ID", btn_save_receipt: "Save Receipt", btn_share_receipt: "Share Receipt",
+        btn_send_wa: "Send Receipt to WhatsApp (017-811 9592)",
+        toast_added: "Added to order bag", toast_saved: "Receipt image downloaded!", toast_copied: "Copied!",
+        err_name: "Please enter your name first."
       },
       bm: {
-        nav_menu: "Menu & Kek",
-        nav_workshops: "Bengkel Pastri",
-        nav_visit: "Lokasi & Waktu",
-        cart_btn: "Beg Pesanan",
-        hero_badge: "Patisserie & Studio Bakeri · Kota Kinabalu",
+        nav_menu: "Menu & Kek", nav_workshops: "Bengkel Pastri", nav_status: "Semak Status", nav_visit: "Lokasi & Waktu",
+        cart_btn: "Beg Pesanan", hero_badge: "Patisserie & Studio Bakeri · Kota Kinabalu",
         hero_title: "Seni Pastri Perancis, Dibakar Segar di Bundusan.",
         hero_sub: "Kek entremet halus, kek tempahan khas, pastri berlapis rangup, dan bengkel membuat kek secara praktikal setiap hari dengan mentega Perancis asli.",
-        hero_cta_menu: "Tempah Kek & Pastri",
-        hero_cta_workshop: "Sertai Bengkel Bakeri",
-        stat_1: "Mentega Perancis",
-        stat_2: "Segar Setiap Hari",
-        stat_3: "Kelas 4–6 Orang",
-        hero_sig_title: "Kek Entremet & Tempahan Khas",
-        menu_eyebrow: "Menu Pilihan Patisserie",
-        menu_title: "Kek Hari Jadi & Pastri Harian",
-        tab_all: "Semua Menu",
-        tab_cakes: "Kek Sebiji",
-        tab_pastries: "Pastri & Tart Harian",
-        tab_gifts: "Kotak Hadiah",
-        add_btn: "Tambah Pesanan",
-        ws_eyebrow: "Studio Bakeri Bundusan",
-        ws_title: "Bengkel Bakeri Praktikal",
-        ws_sub: "Pelajari teknik pastri Perancis di studio T1@Bundusan kami. Semua bahan premium, peralatan, buku resipi dan kotak bawa pulang disediakan.",
-        reserve_btn: "Tempah Tempat (Tambah)",
-        footer_desc: "Patisserie berinspirasikan Perancis, kek tempahan khas dan studio bakeri di Kota Kinabalu, Sabah.",
-        footer_loc_title: "Lokasi Studio",
-        footer_hours_title: "Waktu Operasi",
+        hero_cta_menu: "Tempah Kek & Pastri", hero_cta_workshop: "Sertai Bengkel Bakeri",
+        menu_eyebrow: "Menu Pilihan Patisserie", menu_title: "Kek Hari Jadi & Pastri Harian",
+        tab_all: "Semua Menu", tab_cakes: "Kek Sebiji", tab_pastries: "Pastri & Tart Harian", tab_gifts: "Kotak Hadiah",
+        add_btn: "Tambah Pesanan", ws_eyebrow: "Studio Bakeri Bundusan", ws_title: "Bengkel Bakeri Praktikal",
+        ws_sub: "Pelajari teknik pastri Perancis di studio T1@Bundusan kami. Semua bahan, peralatan, resipi dan kotak bawa pulang disediakan.",
+        reserve_btn: "Tempah Tempat", status_eyebrow: "Penjejak Pesanan & Bayaran", status_title: "Semak Status Transaksi",
+        status_sub: "Masukkan ID Transaksi (cth. PP-20261209-4821) untuk menyemak status bayaran & pesanan.",
+        status_btn: "Semak Status", footer_desc: "Patisserie berinspirasikan Perancis dan studio bakeri di Kota Kinabalu, Sabah.",
+        footer_loc_title: "Lokasi Studio", footer_hours_title: "Waktu Operasi",
         footer_hours_text: "Selasa – Ahad: 10:00 PG – 7:00 PTG\nIsnin: Tutup (Persediaan & Kelas)",
-        drawer_title: "Beg Pesanan Anda",
-        drawer_sub: "Semak item, pilih penghantaran & bayar",
-        empty_cart: "Beg pesanan anda kosong. Pilih kek, pastri, atau slot bengkel untuk mula.",
-        label_name: "Nama Pelanggan *",
-        label_order_type: "Jenis Pesanan",
-        opt_pickup: "Ambil Sendiri @ Bundusan",
-        opt_delivery: "Penghantaran KK",
-        coming_soon: "Akan Datang",
+        drawer_title: "Beg Pesanan Anda", drawer_sub: "Semak item, pilih penghantaran & bayar",
+        empty_cart: "Beg pesanan anda kosong.", label_name: "Nama Pelanggan *", label_order_type: "Jenis Pesanan",
+        opt_pickup: "Ambil Sendiri @ Bundusan", opt_delivery: "Penghantaran KK", coming_soon: "Akan Datang",
         delivery_note: "Penghantaran melalui GrabExpress / Lalamove (Kawasan KK) — prabayar melalui DuitNow QR.",
-        label_date: "Tarikh Pilihan *",
-        label_time: "Masa Pilihan *",
-        label_notes: "Ucapan Kek / Nota Khas",
-        label_payment: "Kaedah Pembayaran",
-        pay_duitnow: "DuitNow QR / Pindahan Bank (Resit Segera)",
-        pay_duitnow_sub: "Imbas QR & jana resit rasmi dengan ID Transaksi",
-        qr_instruction: "Selesaikan pindahan, kemudian tekan butang di bawah untuk jana resit rasmi & kongsi slip di WhatsApp.",
-        pay_counter: "Bayar di Kaunter (Ambil Sendiri Sahaja)",
-        pay_counter_sub: "Bayar tunai, kad, atau QR semasa mengambil pesanan di T1@Bundusan",
-        subtotal_label: "Jumlah Keseluruhan",
-        btn_complete_paid: "Sudah Bayar — Jana Resit Rasmi",
-        btn_complete_counter: "Sahkan Pesanan & Jana Resit",
-        receipt_heading: "E-Resit Rasmi",
-        receipt_tx_label: "ID Transaksi",
-        btn_save_receipt: "Simpan Resit",
-        btn_share_receipt: "Kongsi Resit",
-        btn_send_wa: "Hantar Resit & Slip ke WhatsApp (017-811 9592)",
-        toast_added: "Ditambah ke beg pesanan",
-        toast_saved: "Gambar resit dimuat turun!",
-        toast_copied: "Disalin ke papan keratan!",
-        err_name: "Sila masukkan nama anda sebelum menjana resit."
+        label_date: "Tarikh Pilihan *", label_time: "Masa Pilihan *", label_notes: "Ucapan Kek / Nota Khas",
+        label_payment: "Kaedah Pembayaran", pay_duitnow: "DuitNow QR / Pindahan Bank",
+        pay_duitnow_sub: "Sahkan bayaran di bawah untuk membuka janaan resit",
+        qr_instruction: "Pindahkan jumlah, kemudian tanda pengesahan di bawah untuk jana resit.",
+        checkbox_paid_confirm: "Saya telah selesai membuat pindahan DuitNow",
+        pay_counter: "Bayar di Kaunter (Ambil Sendiri Sahaja)", pay_counter_sub: "Bayar semasa mengambil di T1@Bundusan",
+        subtotal_label: "Jumlah Keseluruhan", btn_complete_paid: "Jana Resit Rasmi",
+        btn_complete_counter: "Sahkan Pesanan & Jana Resit", receipt_heading: "E-Resit Rasmi",
+        receipt_tx_label: "ID Transaksi", btn_save_receipt: "Simpan Resit", btn_share_receipt: "Kongsi Resit",
+        btn_send_wa: "Hantar Resit ke WhatsApp (017-811 9592)",
+        toast_added: "Ditambah ke beg pesanan", toast_saved: "Gambar resit dimuat turun!", toast_copied: "Disalin!",
+        err_name: "Sila masukkan nama anda dahulu."
       },
       zh: {
-        nav_menu: "精品蛋糕与甜点",
-        nav_workshops: "烘焙工作坊",
-        nav_visit: "门店地址与营业时间",
-        cart_btn: "订购袋",
-        hero_badge: "手工法式甜点与烘焙工作室 · 亚庇 Kota Kinabalu",
+        nav_menu: "精品蛋糕与甜点", nav_workshops: "烘焙工作坊", nav_status: "查询订单状态", nav_visit: "门店地址与营业时间",
+        cart_btn: "订购袋", hero_badge: "手工法式甜点与烘焙工作室 · 亚庇 Kota Kinabalu",
         hero_title: "法式匠心甜点，Bundusan 每日新鲜现烤。",
         hero_sub: "精致法式慕斯、定制庆生蛋糕、酥脆可颂塔点及小班制手工烘焙课程，严选法国进口黄油每日新鲜制作。",
-        hero_cta_menu: "预订定制蛋糕与甜点",
-        hero_cta_workshop: "报名烘焙工作坊",
-        stat_1: "100% 法国黄油",
-        stat_2: "亚庇每日现烤",
-        stat_3: "4–6人精致小班",
-        hero_sig_title: "招牌法式慕斯与定制蛋糕",
-        menu_eyebrow: "主厨精选甜点单",
-        menu_title: "定制庆生蛋糕与每日烘焙",
-        tab_all: "全部甜点",
-        tab_cakes: "整模庆生蛋糕",
-        tab_pastries: "每日塔点与酥点",
-        tab_gifts: "节庆伴手礼盒",
-        add_btn: "加入订购袋",
-        ws_eyebrow: "Bundusan 烘焙工作室",
-        ws_title: "小班制手工烘焙课程",
-        ws_sub: "在温馨的 T1@Bundusan 工作室学习正宗法式甜点工艺。学费已包含全部进口食材、器具、食谱及精美打包盒。",
-        reserve_btn: "预约名额（加入订购袋）",
-        footer_desc: "位于沙巴亚庇的手工法式甜点坊、私人定制庆生蛋糕及小班烘焙体验工作室。",
-        footer_loc_title: "工作室地址",
-        footer_hours_title: "营业时间",
+        hero_cta_menu: "预订定制蛋糕与甜点", hero_cta_workshop: "报名烘焙工作坊",
+        menu_eyebrow: "主厨精选甜点单", menu_title: "定制庆生蛋糕与每日烘焙",
+        tab_all: "全部甜点", tab_cakes: "整模庆生蛋糕", tab_pastries: "每日塔点与酥点", tab_gifts: "节庆伴手礼盒",
+        add_btn: "加入订购袋", ws_eyebrow: "Bundusan 烘焙工作室", ws_title: "小班制手工烘焙课程",
+        ws_sub: "在温馨的 T1@Bundusan 工作室学习正宗法式甜点工艺。学费已包含全部食材、器具、食谱及精美打包盒。",
+        reserve_btn: "预约名额", status_eyebrow: "订单与付款查询", status_title: "查询交易状态",
+        status_sub: "输入交易编号（如 PP-20261209-4821）即可查看付款与订单进度。",
+        status_btn: "查询状态", footer_desc: "位于沙巴亚庇的手工法式甜点坊及小班烘焙体验工作室。",
+        footer_loc_title: "工作室地址", footer_hours_title: "营业时间",
         footer_hours_text: "周二至周日：10:00 AM – 7:00 PM\n周一：店休（备料与私人包场课程）",
-        drawer_title: "您的订购袋",
-        drawer_sub: "核对餐点、选择取货方式并完成付款",
-        empty_cart: "您的订购袋还是空的，快挑选心仪的蛋糕、甜点或烘焙课程吧。",
-        label_name: "顾客姓名 *",
-        label_order_type: "取货 / 配送方式",
-        opt_pickup: "门店自取 @ Bundusan",
-        opt_delivery: "亚庇市区配送",
-        coming_soon: "即将推出",
+        drawer_title: "您的订购袋", drawer_sub: "核对餐点、选择取货方式并完成付款",
+        empty_cart: "您的订购袋还是空的。", label_name: "顾客姓名 *", label_order_type: "取货 / 配送方式",
+        opt_pickup: "门店自取 @ Bundusan", opt_delivery: "亚庇市区配送", coming_soon: "即将推出",
         delivery_note: "通过 GrabExpress / Lalamove 配送（亚庇地区）— 需先通过 DuitNow QR 预付。",
-        label_date: "预约日期 *",
-        label_time: "预约时间 *",
-        label_notes: "蛋糕祝福语 / 备注",
-        label_payment: "付款方式",
-        pay_duitnow: "DuitNow QR / 银行转账（即时生成电子收据）",
-        pay_duitnow_sub: "扫码付款后即可生成带交易编号的官方电子收据",
-        qr_instruction: "完成转账后，点击下方按钮生成官方电子收据，并在 WhatsApp 发送付款截图确认订单。",
-        pay_counter: "到店付款（仅限门店自取）",
-        pay_counter_sub: "前往 T1@Bundusan 取货时支持现金、刷卡或扫码付款",
-        subtotal_label: "订单总计",
-        btn_complete_paid: "我已付款 — 生成官方电子收据",
-        btn_complete_counter: "确认自取订单并生成收据",
-        receipt_heading: "官方电子收据",
-        receipt_tx_label: "交易编号 (Transaction ID)",
-        btn_save_receipt: "保存收据图片",
-        btn_share_receipt: "分享收据",
-        btn_send_wa: "发送收据与付款截图至 WhatsApp (017-811 9592)",
-        toast_added: "已加入订购袋",
-        toast_saved: "收据图片已保存！",
-        toast_copied: "已复制到剪贴板！",
-        err_name: "生成收据前请先填写您的姓名。"
+        label_date: "预约日期 *", label_time: "预约时间 *", label_notes: "蛋糕祝福语 / 备注",
+        label_payment: "付款方式", pay_duitnow: "DuitNow QR / 银行转账",
+        pay_duitnow_sub: "勾选下方已付款确认后即可生成收据",
+        qr_instruction: "完成转账后，请勾选下方确认框以解锁生成收据按钮。",
+        checkbox_paid_confirm: "我已完成 DuitNow 转账付款",
+        pay_counter: "到店付款（仅限门店自取）", pay_counter_sub: "前往 T1@Bundusan 取货时付款",
+        subtotal_label: "订单总计", btn_complete_paid: "生成官方电子收据",
+        btn_complete_counter: "确认自取订单并生成收据", receipt_heading: "官方电子收据",
+        receipt_tx_label: "交易编号 (Transaction ID)", btn_save_receipt: "保存收据图片", btn_share_receipt: "分享收据",
+        btn_send_wa: "发送收据至 WhatsApp (017-811 9592)",
+        toast_added: "已加入订购袋", toast_saved: "收据图片已保存！", toast_copied: "已复制！",
+        err_name: "请先填写您的姓名。"
       }
     };
 
-    // =========================================================================
-    // CATALOG DATA (PRODUCTS & WORKSHOPS)
-    // =========================================================================
     const PRODUCTS = [
-      {
-        id: "p1",
-        category: "cakes",
-        image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80",
-        name: {
-          en: "Strawberry Pistachio Entremet",
-          bm: "Entremet Strawberi & Pistachio",
-          zh: "草莓开心果法式慕斯蛋糕"
-        },
-        desc: {
-          en: "Roasted Iranian pistachio mousseline, fresh Cameron strawberries, vanilla Joconde sponge & mirror glaze.",
-          bm: "Mousseline pistachio panggang, strawberi segar, span vanila Joconde & glis berkilat.",
-          zh: "烘烤伊朗开心果慕斯林奶油、新鲜草莓夹心、香草杏仁海绵蛋糕与法式镜面淋面。"
-        },
-        sizes: [
-          { label: '6"', price: 118 },
-          { label: '8"', price: 168 }
-        ]
-      },
-      {
-        id: "p2",
-        category: "cakes",
-        image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=80",
-        name: {
-          en: "Signature Burnt Basque Cheesecake",
-          bm: "Kek Keju Basque Hangus Signature",
-          zh: "招牌焦香巴斯克芝士蛋糕"
-        },
-        desc: {
-          en: "Caramelized top with a velvety, molten Madagascar vanilla cream cheese center.",
-          bm: "Permukaan berkaramel dengan inti keju berkrim vanila Madagascar yang lembut cair.",
-          zh: "焦糖化微苦外皮搭配丝滑流心马达加斯加香草奶油芝士内馅。"
-        },
-        sizes: [
-          { label: '6"', price: 78 },
-          { label: '8"', price: 112 }
-        ]
-      },
-      {
-        id: "p3",
-        category: "cakes",
-        image: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=900&q=80",
-        name: {
-          en: "Valrhona Dark Chocolate Hazelnut Torte",
-          bm: "Kek Coklat Gelap Valrhona & Hazelnut",
-          zh: "法芙娜70%黑巧榛子脆片蛋糕"
-        },
-        desc: {
-          en: "70% Guanaja chocolate ganache, Piedmont hazelnut praline feuilletine crunch & cocoa sable.",
-          bm: "Ganache coklat Guanaja 70%, praline hazelnut rangup & dasar biskut koko.",
-          zh: "70%瓜纳拉黑巧克力甘纳许、皮埃蒙特榛子帕林内脆片与可可沙布列饼底。"
-        },
-        sizes: [
-          { label: '6"', price: 125 },
-          { label: '8"', price: 178 }
-        ]
-      },
-      {
-        id: "p4",
-        category: "pastries",
-        image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=80",
-        name: {
-          en: "Yuzu Lemon Meringue Tart",
-          bm: "Tart Lemon Yuzu & Meringue",
-          zh: "日本柚子柠檬蛋白霜塔"
-        },
-        desc: {
-          en: "Crisp pâte sucrée shell filled with tangy Japanese yuzu curd and torched Swiss meringue.",
-          bm: "Kulit tart rangup berinti kastard yuzu Jepun masam manis dan meringue Swiss bakar.",
-          zh: "酥脆法式甜塔壳注入酸甜日本柚子凝乳，顶部覆以火炙瑞士蛋白霜。"
-        },
-        price: 18
-      },
-      {
-        id: "p5",
-        category: "pastries",
-        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80",
-        name: {
-          en: "Isigny Butter Croissant Trio (3 pcs)",
-          bm: "Trio Croissant Mentega Isigny (3 biji)",
-          zh: "法国伊斯尼黄油可颂三件套"
-        },
-        desc: {
-          en: "27-layer honeycomb laminated croissants baked golden every morning with French AOP butter.",
-          bm: "Croissant berlapis 27 lapisan dibakar keemasan setiap pagi dengan mentega Perancis AOP.",
-          zh: "27层蜂窝起酥工艺，每日清晨采用法国AOP认证黄油现烤出炉。"
-        },
-        price: 26
-      },
-      {
-        id: "p6",
-        category: "gifts",
-        image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=80",
-        name: {
-          en: "Artisanal Financier & Madeleine Gift Box",
-          bm: "Kotak Hadiah Financier & Madeleine",
-          zh: "法式费南雪与玛德琳礼盒（8枚装）"
-        },
-        desc: {
-          en: "8-piece ribboned gift box featuring brown butter financiers, earl grey & honey lemon madeleines.",
-          bm: "Kotak hadiah 8 keping berisi financier mentega perang, madeleine earl grey & madu lemon.",
-          zh: "丝带礼盒内含焦化黄油费南雪、伯爵红茶及蜂蜜柠檬玛德琳共8枚。"
-        },
-        price: 45
-      }
+      { id: "p1", category: "cakes", image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80", name: { en: "Strawberry Pistachio Entremet", bm: "Entremet Strawberi & Pistachio", zh: "草莓开心果法式慕斯蛋糕" }, desc: { en: "Roasted pistachio mousseline, fresh strawberries, vanilla sponge & mirror glaze.", bm: "Mousseline pistachio panggang, strawberi segar, span vanila & glis.", zh: "烘烤开心果慕斯林、新鲜草莓、香草海绵蛋糕与镜面淋面。" }, sizes: [{ label: '6"', price: 118 }, { label: '8"', price: 168 }] },
+      { id: "p2", category: "cakes", image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=80", name: { en: "Burnt Basque Cheesecake", bm: "Kek Keju Basque Hangus", zh: "焦香巴斯克芝士蛋糕" }, desc: { en: "Caramelized top with a velvety vanilla cream cheese center.", bm: "Permukaan berkaramel dengan inti keju vanila yang lembut.", zh: "焦糖化外皮搭配丝滑香草奶油芝士内馅。" }, sizes: [{ label: '6"', price: 78 }, { label: '8"', price: 112 }] },
+      { id: "p3", category: "pastries", image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=80", name: { en: "Yuzu Lemon Meringue Tart", bm: "Tart Lemon Yuzu & Meringue", zh: "日本柚子柠檬蛋白霜塔" }, desc: { en: "Crisp tart shell with tangy Japanese yuzu curd and torched meringue.", bm: "Kulit tart rangup berinti yuzu Jepun dan meringue bakar.", zh: "酥脆甜塔壳注入酸甜日本柚子凝乳与火炙蛋白霜。" }, price: 18 },
+      { id: "p4", category: "gifts", image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=80", name: { en: "Artisanal Financier & Madeleine Box", bm: "Kotak Hadiah Financier & Madeleine", zh: "法式费南雪与玛德琳礼盒" }, desc: { en: "8-piece ribboned gift box with brown butter financiers & madeleines.", bm: "Kotak hadiah 8 keping financier mentega perang & madeleine.", zh: "8枚装丝带礼盒，含焦化黄油费南雪与玛德琳。" }, price: 45 }
     ];
 
     const WORKSHOPS = [
-      {
-        id: "w1",
-        image: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=900&q=80",
-        date: "Sat, 19 Dec · 1:30 PM – 5:00 PM",
-        level: { en: "Beginner Friendly", bm: "Sesuai Pemula", zh: "零基础友好" },
-        name: {
-          en: "French Macaron Masterclass",
-          bm: "Kelas Induk Macaron Perancis",
-          zh: "法式马卡龙大师体验课"
-        },
-        desc: {
-          en: "Master Swiss meringue piping, macaronage consistency, oven temperature control, and two ganache fillings. Bring home 12 macarons.",
-          bm: "Kuasai teknik meringue Swiss, konsistensi macaronage, suhu ketuhar dan dua inti ganache. Bawa pulang 12 biji macaron.",
-          zh: "掌握瑞士蛋白霜打发、面糊翻拌技巧、烤箱温控及两款甘纳许夹心，可带走12颗成品。"
-        },
-        price: 180
-      },
-      {
-        id: "w2",
-        image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80",
-        date: "Sun, 27 Dec · 10:30 AM – 2:00 PM",
-        level: { en: "All Levels", bm: "Semua Tahap", zh: "全水平适合" },
-        name: {
-          en: "Artisanal Fruit Tart & Pâte Sucrée",
-          bm: "Tart Buah Artisanal & Pâte Sucrée",
-          zh: "法式酥脆水果塔烘焙课"
-        },
-        desc: {
-          en: "Learn blind-baking crisp tart shells without shrinkage, silky vanilla pastry cream, and seasonal fruit glazing.",
-          bm: "Belajar membakar kulit tart rangup tanpa mengecut, krim pastri vanila licin dan hiasan buah segar.",
-          zh: "学习不回缩甜塔皮盲烤工艺、丝滑香草卡仕达酱熬制与时令鲜果镜面装饰。"
-        },
-        price: 165
-      },
-      {
-        id: "w3",
-        image: "https://images.unsplash.com/photo-1607478900766-efe13248b125?auto=format&fit=crop&w=900&q=80",
-        date: "Sat, 2 Jan · 1:00 PM – 5:30 PM",
-        level: { en: "Intermediate", bm: "Pertengahan", zh: "进阶推荐" },
-        name: {
-          en: "Bento Cake & Palette Knife Buttercream",
-          bm: "Kek Bento & Seni Pisau Palet",
-          zh: "韩法系便当蛋糕与抹刀花卉课"
-        },
-        desc: {
-          en: "Bake light Genoise sponge layers and sculpt botanical floral textures using Swiss meringue buttercream.",
-          bm: "Bakar kek span Genoise lembut dan ukir corak bunga menggunakan krim mentega meringue Swiss.",
-          zh: "烤制轻盈海绵蛋糕胚，学习瑞士蛋白霜调色与刮刀立体花卉裱花美学。"
-        },
-        price: 195
-      }
+      { id: "w1", image: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=900&q=80", date: "Sat, 19 Dec · 1:30 PM – 5:00 PM", level: { en: "Beginner Friendly", bm: "Sesuai Pemula", zh: "零基础友好" }, name: { en: "French Macaron Masterclass", bm: "Kelas Induk Macaron Perancis", zh: "法式马卡龙大师体验课" }, desc: { en: "Master Swiss meringue piping, macaronage & ganache fillings. Take home 12 macarons.", bm: "Kuasai meringue Swiss, macaronage & inti ganache. Bawa pulang 12 biji.", zh: "掌握瑞士蛋白霜打发、翻拌技巧与甘纳许夹心，带走12颗成品。" }, price: 180 },
+      { id: "w2", image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80", date: "Sun, 27 Dec · 10:30 AM – 2:00 PM", level: { en: "All Levels", bm: "Semua Tahap", zh: "全水平适合" }, name: { en: "Artisanal Tart & Pastry Basics", bm: "Asas Tart & Pastri Artisanal", zh: "法式酥脆塔点基础课" }, desc: { en: "Blind-bake crisp tart shells, vanilla pastry cream & seasonal fruit glaze.", bm: "Bakar kulit tart rangup, krim vanila & hiasan buah segar.", zh: "学习酥脆甜塔皮盲烤、香草卡仕达酱与时令鲜果装饰。" }, price: 165 }
     ];
 
-    // =========================================================================
-    // STATE
-    // =========================================================================
     let currentLang = "en";
     let activeCategory = "all";
-    let selectedSizes = {}; // { p1: '6"' }
-    let cart = []; // [{ key, id, type, nameObj, size, price, qty }]
-    let orderType = "pickup"; // 'pickup' | 'delivery'
-    let paymentMethod = "duitnow"; // 'duitnow' | 'counter'
+    let selectedSizes = {};
+    let cart = [];
+    let orderType = "pickup";
+    let paymentMethod = "duitnow";
     let lastGeneratedReceipt = null;
+    const transactionRegistry = new Map();
 
-    // =========================================================================
-    // INITIALIZE DEFAULT DATE
-    // =========================================================================
-    (function initDefaultDate() {
-      const dateInput = document.getElementById("orderDate");
-      if (!dateInput) return;
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      dateInput.value = tomorrow.toISOString().split("T")[0];
+    (function initDate() {
+      const el = document.getElementById("orderDate");
+      if (!el) return;
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      el.value = d.toISOString().split("T")[0];
     })();
 
-    // =========================================================================
-    // RENDER MENU & WORKSHOPS
-    // =========================================================================
     function renderMenu() {
       const grid = document.getElementById("menuGrid");
-      if (!grid) return;
-
-      const filtered = activeCategory === "all"
-        ? PRODUCTS
-        : PRODUCTS.filter(p => p.category === activeCategory);
-
-      grid.innerHTML = filtered.map(item => {
-        const hasSizes = Array.isArray(item.sizes) && item.sizes.length > 0;
-        const currentSize = hasSizes ? (selectedSizes[item.id] || item.sizes[0].label) : "";
-        const activePrice = hasSizes
-          ? (item.sizes.find(s => s.label === currentSize) || item.sizes[0]).price
-          : item.price;
-
-        const sizeSelectorHTML = hasSizes
-          ? `<div class="flex items-center gap-1.5 mt-3">
-              ${item.sizes.map(s => {
-                const isSelected = s.label === currentSize;
-                return `<button
-                  type="button"
-                  data-product-id="${item.id}"
-                  data-size="${s.label.replace(/"/g, "in")}"
-                  class="size-select-btn px-3 py-1 rounded-full text-xs font-semibold border transition-all ${
-                    isSelected
-                      ? "bg-espresso text-cream border-espresso"
-                      : "bg-cream text-espresso border-espresso/15 hover:border-espresso/40"
-                  }"
-                >${s.label}</button>`;
-              }).join("")}
-            </div>`
-          : "";
+      const list = activeCategory === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === activeCategory);
+      grid.innerHTML = list.map(item => {
+        const hasSizes = Array.isArray(item.sizes);
+        const curSize = hasSizes ? (selectedSizes[item.id] || item.sizes[0].label) : "";
+        const price = hasSizes ? (item.sizes.find(s => s.label === curSize) || item.sizes[0]).price : item.price;
+        const sizeHtml = hasSizes ? `<div class="flex gap-1.5 mt-3">${item.sizes.map(s => `
+          <button type="button" data-product-id="${item.id}" data-size="${s.label.replace(/"/g, "in")}" class="size-select-btn px-3 py-1 rounded-full text-xs font-semibold border ${s.label === curSize ? "bg-espresso text-cream border-espresso" : "bg-cream text-espresso border-espresso/15"}">${s.label}</button>
+        `).join("")}</div>` : "";
 
         return `
-          <article class="bg-white rounded-3xl overflow-hidden border border-espresso/10 shadow-2xs hover:shadow-md transition-all flex flex-col">
+          <article class="bg-white rounded-3xl overflow-hidden border border-espresso/10 flex flex-col">
             <div class="relative aspect-[4/3] bg-champagne overflow-hidden">
-              <img
-                src="${item.image}"
-                alt="${item.name[currentLang]}"
-                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                loading="lazy"
-                onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80'"
-              />
-              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-cream/95 backdrop-blur-xs text-xs font-bold text-espresso shadow-2xs">
-                RM ${activePrice.toFixed(0)}
-              </span>
+              <img src="${item.image}" alt="${item.name[currentLang]}" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-cream/95 text-xs font-bold">RM ${price.toFixed(0)}</span>
             </div>
-
             <div class="p-5 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="font-serif-display text-lg font-semibold text-espresso leading-snug">
-                  ${item.name[currentLang]}
-                </h3>
-                <p class="text-xs text-espresso/70 mt-1.5 leading-relaxed">
-                  ${item.desc[currentLang]}
-                </p>
-                ${sizeSelectorHTML}
+                <h3 class="font-serif-display text-lg font-semibold">${item.name[currentLang]}</h3>
+                <p class="text-xs text-espresso/70 mt-1.5 leading-relaxed">${item.desc[currentLang]}</p>
+                ${sizeHtml}
               </div>
-
-              <div class="pt-4 mt-4 border-t border-espresso/10 flex items-center justify-between gap-3">
-                <span class="font-bold text-sm text-espresso">RM ${activePrice.toFixed(2)}</span>
-                <button
-                  type="button"
-                  data-id="${item.id}"
-                  data-type="product"
-                  class="add-to-cart-btn px-4 py-2 rounded-full bg-espresso hover:bg-terracotta text-cream text-xs font-semibold transition-colors"
-                >
-                  + ${I18N[currentLang].add_btn}
-                </button>
+              <div class="pt-4 mt-4 border-t border-espresso/10 flex items-center justify-between">
+                <span class="font-bold text-sm">RM ${price.toFixed(2)}</span>
+                <button type="button" data-id="${item.id}" data-type="product" class="add-to-cart-btn px-4 py-2 rounded-full bg-espresso hover:bg-terracotta text-cream text-xs font-semibold transition-colors">+ ${I18N[currentLang].add_btn}</button>
               </div>
             </div>
           </article>
@@ -1172,117 +673,60 @@
 
     function renderWorkshops() {
       const grid = document.getElementById("workshopGrid");
-      if (!grid) return;
-
       grid.innerHTML = WORKSHOPS.map(ws => `
-        <article class="bg-white rounded-3xl overflow-hidden border border-espresso/10 shadow-2xs flex flex-col">
+        <article class="bg-white rounded-3xl overflow-hidden border border-espresso/10 flex flex-col">
           <div class="relative aspect-[16/10] bg-champagne overflow-hidden">
-            <img
-              src="${ws.image}"
-              alt="${ws.name[currentLang]}"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/90 text-cream text-[11px] font-semibold">
-              ${ws.level[currentLang]}
-            </span>
+            <img src="${ws.image}" alt="${ws.name[currentLang]}" class="w-full h-full object-cover" loading="lazy" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/90 text-cream text-[11px] font-semibold">${ws.level[currentLang]}</span>
           </div>
-
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
               <p class="text-xs font-bold text-terracotta">${ws.date}</p>
-              <h3 class="font-serif-display text-lg font-semibold text-espresso mt-1">
-                ${ws.name[currentLang]}
-              </h3>
-              <p class="text-xs text-espresso/70 mt-2 leading-relaxed">
-                ${ws.desc[currentLang]}
-              </p>
+              <h3 class="font-serif-display text-lg font-semibold mt-1">${ws.name[currentLang]}</h3>
+              <p class="text-xs text-espresso/70 mt-2 leading-relaxed">${ws.desc[currentLang]}</p>
             </div>
-
-            <div class="pt-4 mt-4 border-t border-espresso/10 flex items-center justify-between gap-2">
-              <div>
-                <span class="block text-[10px] uppercase text-espresso/55 font-semibold">Per Pax</span>
-                <span class="font-bold text-sm text-espresso">RM ${ws.price.toFixed(2)}</span>
-              </div>
-              <button
-                type="button"
-                data-id="${ws.id}"
-                data-type="workshop"
-                class="add-to-cart-btn px-4 py-2 rounded-full bg-champagne hover:bg-espresso hover:text-cream text-espresso border border-espresso/15 text-xs font-semibold transition-all"
-              >
-                ${I18N[currentLang].reserve_btn}
-              </button>
+            <div class="pt-4 mt-4 border-t border-espresso/10 flex items-center justify-between">
+              <span class="font-bold text-sm">RM ${ws.price.toFixed(2)} / pax</span>
+              <button type="button" data-id="${ws.id}" data-type="workshop" class="add-to-cart-btn px-4 py-2 rounded-full bg-champagne hover:bg-espresso hover:text-cream border border-espresso/15 text-xs font-semibold transition-all">${I18N[currentLang].reserve_btn}</button>
             </div>
           </div>
         </article>
       `).join("");
     }
 
-    // =========================================================================
-    // CART LOGIC (QUOTE-SAFE KEYS + EVENT DELEGATION)
-    // =========================================================================
     function addToCart(id, type = "product") {
-      const list = type === "product" ? PRODUCTS : WORKSHOPS;
-      const item = list.find(x => x.id === id);
+      const item = (type === "product" ? PRODUCTS : WORKSHOPS).find(x => x.id === id);
       if (!item) return;
-
-      let cleanSize = "";
-      let displaySize = "";
-      let price = item.price;
-
+      let cleanSize = "", displaySize = "", price = item.price;
       if (type === "product" && item.sizes) {
-        const selected = selectedSizes[id] || item.sizes[0].label;
-        const sizeObj = item.sizes.find(s => s.label === selected) || item.sizes[0];
-        cleanSize = sizeObj.label.replace(/"/g, "in");
-        displaySize = sizeObj.label;
-        price = sizeObj.price;
+        const cur = selectedSizes[id] || item.sizes[0].label;
+        const found = item.sizes.find(s => s.label === cur) || item.sizes[0];
+        cleanSize = found.label.replace(/"/g, "in");
+        displaySize = found.label;
+        price = found.price;
       }
-
       const key = `${type}_${id}_${cleanSize}`;
       const existing = cart.find(c => c.key === key);
-
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          key,
-          id,
-          type,
-          nameObj: item.name,
-          size: displaySize,
-          price,
-          qty: 1
-        });
-      }
-
+      if (existing) existing.qty += 1;
+      else cart.push({ key, id, type, nameObj: item.name, size: displaySize, price, qty: 1 });
       updateCartUI();
       showToast(I18N[currentLang].toast_added);
     }
 
     function updateQty(key, delta) {
-      const index = cart.findIndex(c => c.key === key);
-      if (index === -1) return;
-
-      cart[index].qty += delta;
-      if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
-      }
+      const idx = cart.findIndex(c => c.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
       updateCartUI();
     }
 
     function getCartTotals() {
-      let count = 0;
-      let total = 0;
-      for (const item of cart) {
-        count += item.qty;
-        total += item.price * item.qty;
-      }
-      return { count, total };
+      return cart.reduce((acc, item) => ({ count: acc.count + item.qty, total: acc.total + item.price * item.qty }), { count: 0, total: 0 });
     }
 
     function updateCartUI() {
       const { count, total } = getCartTotals();
-
       document.getElementById("desktopCartCount").textContent = count;
       document.getElementById("mobileCartCount").textContent = count;
       document.getElementById("mobileCartTotal").textContent = `RM ${total.toFixed(2)}`;
@@ -1293,11 +737,7 @@
       const footer = document.getElementById("drawerFooter");
 
       if (cart.length === 0) {
-        container.innerHTML = `
-          <div class="py-12 px-4 text-center rounded-2xl bg-champagne/60 border border-espresso/10">
-            <p class="text-xs text-espresso/70 leading-relaxed">${I18N[currentLang].empty_cart}</p>
-          </div>
-        `;
+        container.innerHTML = `<div class="py-10 text-center rounded-2xl bg-champagne/60 border border-espresso/10 text-xs text-espresso/70">${I18N[currentLang].empty_cart}</div>`;
         formSection.classList.add("hidden");
         footer.classList.add("hidden");
         return;
@@ -1306,56 +746,44 @@
       formSection.classList.remove("hidden");
       footer.classList.remove("hidden");
 
-      container.innerHTML = cart.map(item => {
-        const title = item.nameObj[currentLang] + (item.size ? ` (${item.size})` : "");
-        return `
-          <div class="p-3.5 rounded-2xl bg-white border border-espresso/10 flex items-center justify-between gap-3">
-            <div class="min-w-0 flex-1">
-              <p class="text-xs font-bold text-espresso truncate">${title}</p>
-              <p class="text-[11px] text-espresso/65 mt-0.5">RM ${item.price.toFixed(2)} × ${item.qty}</p>
-            </div>
-
-            <div class="flex items-center gap-2 shrink-0">
-              <div class="inline-flex items-center border border-espresso/15 rounded-full bg-cream px-1 py-0.5">
-                <button
-                  type="button"
-                  data-key="${item.key}"
-                  data-delta="-1"
-                  aria-label="Decrease quantity"
-                  class="cart-qty-btn w-7 h-7 flex items-center justify-center text-espresso font-bold hover:text-terracotta active:scale-90 transition-transform"
-                >−</button>
-                <span class="text-xs font-bold min-w-[20px] text-center select-none">${item.qty}</span>
-                <button
-                  type="button"
-                  data-key="${item.key}"
-                  data-delta="1"
-                  aria-label="Increase quantity"
-                  class="cart-qty-btn w-7 h-7 flex items-center justify-center text-espresso font-bold hover:text-terracotta active:scale-90 transition-transform"
-                >+</button>
-              </div>
-              <span class="text-xs font-bold text-espresso min-w-[58px] text-right">
-                RM ${(item.price * item.qty).toFixed(2)}
-              </span>
-            </div>
+      container.innerHTML = cart.map(item => `
+        <div class="p-3.5 rounded-2xl bg-white border border-espresso/10 flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold truncate">${item.nameObj[currentLang]}${item.size ? ` (${item.size})` : ""}</p>
+            <p class="text-[11px] text-espresso/65">RM ${item.price.toFixed(2)} × ${item.qty}</p>
           </div>
-        `;
-      }).join("");
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="inline-flex items-center border border-espresso/15 rounded-full bg-cream px-1 py-0.5">
+              <button type="button" data-key="${item.key}" data-delta="-1" class="cart-qty-btn w-7 h-7 flex items-center justify-center font-bold hover:text-terracotta">−</button>
+              <span class="text-xs font-bold min-w-[20px] text-center">${item.qty}</span>
+              <button type="button" data-key="${item.key}" data-delta="1" class="cart-qty-btn w-7 h-7 flex items-center justify-center font-bold hover:text-terracotta">+</button>
+            </div>
+            <span class="text-xs font-bold min-w-[56px] text-right">RM ${(item.price * item.qty).toFixed(2)}</span>
+          </div>
+        </div>
+      `).join("");
+
+      syncReceiptButtonState();
     }
 
-    // =========================================================================
-    // ORDER TYPE & PAYMENT COUPLING
-    // =========================================================================
+    // Gate receipt button: requires payment confirmation checkbox when DuitNow QR is selected
+    function syncReceiptButtonState() {
+      const btn = document.getElementById("completeOrderBtn");
+      const paidChecked = document.getElementById("paidConfirmCheckbox").checked;
+      btn.disabled = paymentMethod === "duitnow" ? !paidChecked : false;
+    }
+
     function applyDeliveryConfig() {
       const btnDelivery = document.getElementById("btnDelivery");
       const badge = document.getElementById("deliveryComingSoonBadge");
       if (!DELIVERY_ENABLED) {
         btnDelivery.disabled = true;
-        btnDelivery.classList.add("opacity-55", "cursor-not-allowed");
+        btnDelivery.classList.add("opacity-50", "cursor-not-allowed");
         badge.classList.remove("hidden");
         badge.textContent = I18N[currentLang].coming_soon;
       } else {
         btnDelivery.disabled = false;
-        btnDelivery.classList.remove("opacity-55", "cursor-not-allowed");
+        btnDelivery.classList.remove("opacity-50", "cursor-not-allowed");
         badge.classList.add("hidden");
       }
     }
@@ -1363,387 +791,201 @@
     function setOrderType(type) {
       if (type === "delivery" && !DELIVERY_ENABLED) return;
       orderType = type;
-
       const btnPickup = document.getElementById("btnPickup");
       const btnDelivery = document.getElementById("btnDelivery");
-      const deliveryNote = document.getElementById("deliveryNote");
+      const note = document.getElementById("deliveryNote");
       const radioCounter = document.getElementById("radioCounter");
       const payCounterLabel = document.getElementById("payCounterLabel");
 
       if (type === "pickup") {
-        btnPickup.className = "order-type-btn py-2.5 px-3 rounded-xl border text-xs font-semibold text-center transition-all bg-espresso text-cream border-espresso";
-        btnDelivery.className = "order-type-btn py-2.5 px-3 rounded-xl border text-xs font-semibold text-center transition-all bg-white text-espresso border-espresso/15 hover:border-espresso/40 relative";
-        deliveryNote.classList.add("hidden");
-
-        // Re-enable Pay at Counter
+        btnPickup.className = "order-type-btn py-2.5 px-3 rounded-xl border text-xs font-semibold text-center bg-espresso text-cream border-espresso";
+        btnDelivery.className = "order-type-btn py-2.5 px-3 rounded-xl border text-xs font-semibold text-center bg-white text-espresso border-espresso/15";
+        note.classList.add("hidden");
         radioCounter.disabled = false;
         payCounterLabel.classList.remove("opacity-45", "cursor-not-allowed");
-        payCounterLabel.classList.add("cursor-pointer");
       } else {
-        btnDelivery.className = "order-type-btn py-2.5 px-3 rounded-xl border text-xs font-semibold text-center transition-all bg-espresso text-cream border-espresso relative";
-        btnPickup.className = "order-type-btn py-2.5 px-3 rounded-xl border text-xs font-semibold text-center transition-all bg-white text-espresso border-espresso/15 hover:border-espresso/40";
-        deliveryNote.classList.remove("hidden");
-
-        // Auto-disable Pay at Counter & select DuitNow QR
+        btnDelivery.className = "order-type-btn py-2.5 px-3 rounded-xl border text-xs font-semibold text-center bg-espresso text-cream border-espresso";
+        btnPickup.className = "order-type-btn py-2.5 px-3 rounded-xl border text-xs font-semibold text-center bg-white text-espresso border-espresso/15";
+        note.classList.remove("hidden");
         radioCounter.disabled = true;
         payCounterLabel.classList.add("opacity-45", "cursor-not-allowed");
-        payCounterLabel.classList.remove("cursor-pointer");
         setPaymentMethod("duitnow");
       }
     }
 
     function setPaymentMethod(method) {
       paymentMethod = method;
-      const radioDuitNow = document.getElementById("radioDuitNow");
-      const radioCounter = document.getElementById("radioCounter");
-      const duitNowCard = document.getElementById("duitNowCard");
-      const payDuitNowLabel = document.getElementById("payDuitNowLabel");
-      const payCounterLabel = document.getElementById("payCounterLabel");
-      const btnText = document.getElementById("completeOrderBtnText");
-
-      if (method === "duitnow") {
-        radioDuitNow.checked = true;
-        duitNowCard.classList.remove("hidden");
-        payDuitNowLabel.classList.add("border-terracotta");
-        payDuitNowLabel.classList.remove("border-espresso/15");
-        payCounterLabel.classList.remove("border-terracotta");
-        payCounterLabel.classList.add("border-espresso/15");
-        btnText.textContent = I18N[currentLang].btn_complete_paid;
-      } else {
-        radioCounter.checked = true;
-        duitNowCard.classList.add("hidden");
-        payCounterLabel.classList.add("border-terracotta");
-        payCounterLabel.classList.remove("border-espresso/15");
-        payDuitNowLabel.classList.remove("border-terracotta");
-        payDuitNowLabel.classList.add("border-espresso/15");
-        btnText.textContent = I18N[currentLang].btn_complete_counter;
-      }
+      const isQR = method === "duitnow";
+      document.getElementById("radioDuitNow").checked = isQR;
+      document.getElementById("radioCounter").checked = !isQR;
+      document.getElementById("duitNowCard").classList.toggle("hidden", !isQR);
+      document.getElementById("completeOrderBtnText").textContent = isQR
+        ? I18N[currentLang].btn_complete_paid
+        : I18N[currentLang].btn_complete_counter;
+      syncReceiptButtonState();
     }
 
-    // =========================================================================
-    // TRANSACTION ID GENERATOR & OFFICIAL RECEIPT BUILDER
-    // =========================================================================
     function generateTransactionId() {
       const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const dd = String(now.getDate()).padStart(2, "0");
+      const dateStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
       const rand = Math.floor(1000 + Math.random() * 9000);
-      return `PP-${yyyy}${mm}${dd}-${rand}`;
+      return `PP-${dateStr}-${rand}`;
     }
 
-    function buildWhatsAppText(receipt) {
+    function buildWhatsAppText(r) {
       const lines = [
-        `*PETITE PASTRY — OFFICIAL ORDER RECEIPT*`,
-        `Transaction ID: *${receipt.txId}*`,
-        `Status: *${receipt.statusLabel}*`,
-        `--------------------------------`,
-        `Customer: ${receipt.customerName}`,
-        `Fulfillment: ${receipt.fulfillmentLabel}`,
-        `Date & Time: ${receipt.date} @ ${receipt.time}`,
-        `Payment: ${receipt.paymentLabel}`,
-        `--------------------------------`,
-        `*Items Ordered:*`
+        `*PETITE PASTRY — ORDER RECEIPT*`,
+        `Transaction ID: *${r.txId}*`,
+        `Status: *${r.statusLabel}*`,
+        `Customer: ${r.customerName}`,
+        `Fulfillment: ${r.fulfillmentLabel}`,
+        `Schedule: ${r.date} @ ${r.time}`,
+        `Payment: ${r.paymentLabel}`,
+        `----------------`,
+        ...r.items.map((it, i) => `${i + 1}. ${it.title} x${it.qty} — RM ${(it.price * it.qty).toFixed(2)}`),
+        `----------------`,
+        `*TOTAL: RM ${r.total.toFixed(2)}*`
       ];
-
-      receipt.items.forEach((it, idx) => {
-        lines.push(`${idx + 1}. ${it.title} x${it.qty} — RM ${(it.price * it.qty).toFixed(2)}`);
-      });
-
-      lines.push(`--------------------------------`);
-      lines.push(`*TOTAL: RM ${receipt.total.toFixed(2)}*`);
-
-      if (receipt.notes) {
-        lines.push(`Notes: ${receipt.notes}`);
-      }
-
-      if (receipt.paymentMethod === "duitnow") {
-        lines.push(`\n_(Attaching DuitNow payment slip below)_`);
-      }
-
+      if (r.notes) lines.push(`Notes: ${r.notes}`);
       return lines.join("\n");
     }
 
     function openOfficialReceipt() {
       const nameInput = document.getElementById("custName");
       const customerName = nameInput.value.trim();
-
       if (!customerName) {
         nameInput.focus();
-        nameInput.classList.add("border-terracotta", "ring-2", "ring-terracotta/25");
         showToast(I18N[currentLang].err_name);
         return;
       }
-      nameInput.classList.remove("border-terracotta", "ring-2", "ring-terracotta/25");
 
-      const dateVal = document.getElementById("orderDate").value || "TBD";
-      const timeVal = document.getElementById("orderTime").value || "14:00";
-      const notesVal = document.getElementById("orderNotes").value.trim();
+      const isQR = paymentMethod === "duitnow";
+      const txId = generateTransactionId();
       const { total } = getCartTotals();
 
-      const txId = generateTransactionId();
-      const isPaidQR = paymentMethod === "duitnow";
-
-      const receiptData = {
+      const receipt = {
         txId,
-        timestamp: new Date().toLocaleString("en-MY", { dateStyle: "medium", timeStyle: "short" }),
         customerName,
         fulfillmentLabel: orderType === "pickup" ? "Self-Pickup @ T1@Bundusan" : "KK Delivery (GrabExpress / Lalamove)",
-        date: dateVal,
-        time: timeVal,
-        paymentMethod,
-        paymentLabel: isPaidQR ? "DuitNow QR / Transfer (Prepaid)" : "Pay at Counter (Self-Pickup)",
-        statusLabel: isPaidQR ? "PAID (DUITNOW QR)" : "CONFIRMED (PAY AT COUNTER)",
-        notes: notesVal,
-        items: cart.map(c => ({
-          title: c.nameObj[currentLang] + (c.size ? ` (${c.size})` : ""),
-          qty: c.qty,
-          price: c.price
-        })),
+        date: document.getElementById("orderDate").value || "TBD",
+        time: document.getElementById("orderTime").value || "14:00",
+        notes: document.getElementById("orderNotes").value.trim(),
+        paymentLabel: isQR ? "DuitNow QR / Transfer" : "Pay at Counter",
+        statusLabel: isQR ? "PAID — AWAITING SLIP VERIFICATION" : "RESERVED — PAY AT COUNTER",
+        items: cart.map(c => ({ title: c.nameObj[currentLang] + (c.size ? ` (${c.size})` : ""), qty: c.qty, price: c.price })),
         total
       };
 
-      lastGeneratedReceipt = receiptData;
+      lastGeneratedReceipt = receipt;
+      transactionRegistry.set(txId.toUpperCase(), receipt);
+      document.getElementById("lookupTxInput").value = txId;
 
-      // Populate Receipt Modal UI
-      document.getElementById("receiptTxId").textContent = receiptData.txId;
-      document.getElementById("receiptBadgeStatus").textContent = receiptData.statusLabel;
-      document.getElementById("receiptCustName").textContent = receiptData.customerName;
-      document.getElementById("receiptDateTime").textContent = `${receiptData.date} · ${receiptData.time}`;
-      document.getElementById("receiptFulfillment").textContent = receiptData.fulfillmentLabel;
-      document.getElementById("receiptPayment").textContent = receiptData.paymentLabel;
-      document.getElementById("receiptGrandTotal").textContent = `RM ${receiptData.total.toFixed(2)}`;
-
-      document.getElementById("receiptItemsList").innerHTML = receiptData.items.map(it => `
-        <div class="flex items-start justify-between gap-2 text-xs">
-          <span class="text-espresso/85">${it.title} <strong class="text-espresso">×${it.qty}</strong></span>
-          <span class="font-bold text-espresso shrink-0">RM ${(it.price * it.qty).toFixed(2)}</span>
+      document.getElementById("receiptTxId").textContent = receipt.txId;
+      document.getElementById("receiptBadgeStatus").textContent = receipt.statusLabel;
+      document.getElementById("receiptCustName").textContent = receipt.customerName;
+      document.getElementById("receiptDateTime").textContent = `${receipt.date} · ${receipt.time}`;
+      document.getElementById("receiptFulfillment").textContent = receipt.fulfillmentLabel;
+      document.getElementById("receiptPayment").textContent = receipt.paymentLabel;
+      document.getElementById("receiptGrandTotal").textContent = `RM ${receipt.total.toFixed(2)}`;
+      document.getElementById("receiptItemsList").innerHTML = receipt.items.map(it => `
+        <div class="flex justify-between">
+          <span>${it.title} ×${it.qty}</span>
+          <span class="font-bold">RM ${(it.price * it.qty).toFixed(2)}</span>
         </div>
       `).join("");
 
-      const notesBox = document.getElementById("receiptNotesBox");
-      if (receiptData.notes) {
-        notesBox.classList.remove("hidden");
-        document.getElementById("receiptNotesText").textContent = receiptData.notes;
-      } else {
-        notesBox.classList.add("hidden");
-      }
-
-      // Update WhatsApp link with full receipt text
-      const waText = buildWhatsAppText(receiptData);
-      document.getElementById("sendWhatsAppFinalBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
-
-      // Close drawer & open receipt modal
-      closeCartDrawer();
+      document.getElementById("sendWhatsAppFinalBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppText(receipt))}`;
+      document.getElementById("cartDrawerOverlay").classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
       document.getElementById("receiptModal").classList.remove("hidden");
     }
 
-    // =========================================================================
-    // RENDER & DOWNLOAD RECEIPT AS PNG IMAGE (HTML5 CANVAS)
-    // =========================================================================
-    function generateReceiptCanvasBlob(receipt) {
-      return new Promise(resolve => {
-        const canvas = document.getElementById("receiptCanvas");
-        const ctx = canvas.getContext("2d");
-        const W = canvas.width;
-        const dynamicHeight = Math.max(920, 620 + receipt.items.length * 46);
-        canvas.height = dynamicHeight;
+    document.getElementById("statusLookupForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const query = document.getElementById("lookupTxInput").value.trim().toUpperCase();
+      const box = document.getElementById("statusResultBox");
+      box.classList.remove("hidden");
 
-        // Background
-        ctx.fillStyle = "#FAF7F2";
-        ctx.fillRect(0, 0, W, dynamicHeight);
-
-        // Card container
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(36, 36, W - 72, dynamicHeight - 72);
-
-        // Header banner
-        ctx.fillStyle = "#2C221E";
-        ctx.fillRect(36, 36, W - 72, 180);
-
-        ctx.fillStyle = "#FAF7F2";
-        ctx.font = "bold 34px Georgia, serif";
-        ctx.textAlign = "center";
-        ctx.fillText("PETITE PASTRY", W / 2, 102);
-
-        ctx.fillStyle = "#B59A6D";
-        ctx.font = "600 16px sans-serif";
-        ctx.fillText("T1@BUNDUSAN · KOTA KINABALU, SABAH", W / 2, 134);
-
-        ctx.fillStyle = "#6EE7B7";
-        ctx.font = "bold 15px sans-serif";
-        ctx.fillText(`✓ ${receipt.statusLabel}`, W / 2, 174);
-
-        // Transaction ID box
-        ctx.fillStyle = "#F2ECE4";
-        ctx.fillRect(72, 244, W - 144, 76);
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#6E5D54";
-        ctx.font = "bold 14px sans-serif";
-        ctx.fillText("TRANSACTION ID", 94, 272);
-
-        ctx.fillStyle = "#2C221E";
-        ctx.font = "bold 22px monospace";
-        ctx.fillText(receipt.txId, 94, 302);
-
-        ctx.textAlign = "right";
-        ctx.fillStyle = "#6E5D54";
-        ctx.font = "14px sans-serif";
-        ctx.fillText(receipt.timestamp, W - 94, 290);
-
-        // Customer Details
-        let y = 365;
-        ctx.textAlign = "left";
-        const metaRows = [
-          ["Customer:", receipt.customerName],
-          ["Fulfillment:", receipt.fulfillmentLabel],
-          ["Date & Time:", `${receipt.date} @ ${receipt.time}`],
-          ["Payment:", receipt.paymentLabel]
-        ];
-
-        metaRows.forEach(([k, v]) => {
-          ctx.fillStyle = "#6E5D54";
-          ctx.font = "600 16px sans-serif";
-          ctx.fillText(k, 72, y);
-
-          ctx.fillStyle = "#2C221E";
-          ctx.font = "bold 16px sans-serif";
-          ctx.fillText(v, 210, y);
-          y += 32;
-        });
-
-        // Divider
-        y += 10;
-        ctx.strokeStyle = "#E5DDD3";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(72, y);
-        ctx.lineTo(W - 72, y);
-        ctx.stroke();
-
-        // Items
-        y += 38;
-        ctx.fillStyle = "#6E5D54";
-        ctx.font = "bold 15px sans-serif";
-        ctx.fillText("ORDER SUMMARY", 72, y);
-        y += 34;
-
-        receipt.items.forEach(it => {
-          ctx.textAlign = "left";
-          ctx.fillStyle = "#2C221E";
-          ctx.font = "600 17px sans-serif";
-          const label = `${it.title} (x${it.qty})`;
-          ctx.fillText(label.length > 42 ? label.slice(0, 40) + "…" : label, 72, y);
-
-          ctx.textAlign = "right";
-          ctx.font = "bold 17px sans-serif";
-          ctx.fillText(`RM ${(it.price * it.qty).toFixed(2)}`, W - 72, y);
-          y += 38;
-        });
-
-        // Divider
-        y += 8;
-        ctx.beginPath();
-        ctx.moveTo(72, y);
-        ctx.lineTo(W - 72, y);
-        ctx.stroke();
-
-        // Total
-        y += 46;
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#2C221E";
-        ctx.font = "bold 22px sans-serif";
-        ctx.fillText("TOTAL AMOUNT", 72, y);
-
-        ctx.textAlign = "right";
-        ctx.fillStyle = "#C87D6B";
-        ctx.font = "bold 30px Georgia, serif";
-        ctx.fillText(`RM ${receipt.total.toFixed(2)}`, W - 72, y);
-
-        // Footer note
-        y += 56;
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#6E5D54";
-        ctx.font = "14px sans-serif";
-        ctx.fillText("Thank you for supporting Petite Pastry · WhatsApp: 017-811 9592", W / 2, y);
-
-        canvas.toBlob(blob => resolve(blob), "image/png");
-      });
-    }
+      const found = transactionRegistry.get(query);
+      if (found) {
+        box.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-espresso">${found.txId}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-600/15 text-emerald-900 font-bold text-[10px]">${found.statusLabel}</span>
+          </div>
+          <p class="text-espresso/80"><strong>${found.customerName}</strong> · ${found.fulfillmentLabel} · <strong>RM ${found.total.toFixed(2)}</strong></p>
+        `;
+      } else {
+        box.innerHTML = `<p class="text-espresso/75">No local session order found for <span class="font-mono font-bold">${query || "—"}</span>. Generate an order first or send your ID to WhatsApp <a href="https://wa.me/${WHATSAPP_NUMBER}" class="underline font-semibold">017-811 9592</a>.</p>`;
+      }
+    });
 
     async function saveReceiptAsImage() {
       if (!lastGeneratedReceipt) return;
-      const blob = await generateReceiptCanvasBlob(lastGeneratedReceipt);
-      if (!blob) return;
+      const canvas = document.getElementById("receiptCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#FAF7F2";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#2C221E";
+      ctx.fillRect(40, 40, canvas.width - 80, 140);
+      ctx.fillStyle = "#FAF7F2";
+      ctx.font = "bold 30px Georgia, serif";
+      ctx.fillText("PETITE PASTRY · E-RECEIPT", 70, 105);
+      ctx.fillStyle = "#B59A6D";
+      ctx.font = "bold 16px sans-serif";
+      ctx.fillText(`TX ID: ${lastGeneratedReceipt.txId} · RM ${lastGeneratedReceipt.total.toFixed(2)}`, 70, 145);
 
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `PetitePastry-Receipt-${lastGeneratedReceipt.txId}.png`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(I18N[currentLang].toast_saved);
+      ctx.fillStyle = "#2C221E";
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillText(`Customer: ${lastGeneratedReceipt.customerName}`, 70, 230);
+      ctx.font = "18px sans-serif";
+      ctx.fillText(`Status: ${lastGeneratedReceipt.statusLabel}`, 70, 268);
+      ctx.fillText(`Schedule: ${lastGeneratedReceipt.date} @ ${lastGeneratedReceipt.time}`, 70, 306);
+
+      let y = 365;
+      lastGeneratedReceipt.items.forEach(it => {
+        ctx.fillText(`${it.title} x${it.qty} — RM ${(it.price * it.qty).toFixed(2)}`, 70, y);
+        y += 34;
+      });
+
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `PetitePastry-${lastGeneratedReceipt.txId}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(I18N[currentLang].toast_saved);
+      }, "image/png");
     }
 
     async function shareReceipt() {
       if (!lastGeneratedReceipt) return;
       const text = buildWhatsAppText(lastGeneratedReceipt);
-
-      try {
-        const blob = await generateReceiptCanvasBlob(lastGeneratedReceipt);
-        const file = new File([blob], `PetitePastry-${lastGeneratedReceipt.txId}.png`, { type: "image/png" });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            title: `Petite Pastry Receipt (${lastGeneratedReceipt.txId})`,
-            text,
-            files: [file]
-          });
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `Receipt ${lastGeneratedReceipt.txId}`, text });
           return;
-        }
-        if (navigator.share) {
-          await navigator.share({
-            title: `Petite Pastry Receipt (${lastGeneratedReceipt.txId})`,
-            text
-          });
-          return;
-        }
-      } catch (err) {
-        // Fallback to clipboard copy if user cancels or share API unavailable
+        } catch (_) {}
       }
-
       await navigator.clipboard.writeText(text);
       showToast(I18N[currentLang].toast_copied);
     }
 
-    // =========================================================================
-    // TRILINGUAL SWITCHER
-    // =========================================================================
     function setLanguage(lang) {
       currentLang = lang;
       const dict = I18N[lang];
-
       document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
-          if (key === "footer_hours_text") {
-            el.innerHTML = dict[key].replace("\n", "<br />");
-          } else {
-            el.textContent = dict[key];
-          }
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) {
+          el.innerHTML = k === "footer_hours_text" ? dict[k].replace("\n", "<br />") : dict[k];
         }
       });
-
       document.querySelectorAll(".lang-btn").forEach(btn => {
         const active = btn.getAttribute("data-lang") === lang;
-        btn.className = active
-          ? "lang-btn px-2.5 py-1 rounded-full transition-all bg-espresso text-cream"
-          : "lang-btn px-2.5 py-1 rounded-full transition-all text-espresso/75 hover:text-espresso";
+        btn.className = active ? "lang-btn px-2.5 py-1 rounded-full bg-espresso text-cream" : "lang-btn px-2.5 py-1 rounded-full text-espresso/75";
       });
-
       applyDeliveryConfig();
       setPaymentMethod(paymentMethod);
       renderMenu();
@@ -1751,109 +993,61 @@
       updateCartUI();
     }
 
-    // =========================================================================
-    // DRAWER & TOAST HELPERS
-    // =========================================================================
-    function openCartDrawer() {
-      document.getElementById("cartDrawerOverlay").classList.remove("hidden");
-      document.body.classList.add("overflow-hidden");
-    }
-
-    function closeCartDrawer() {
-      document.getElementById("cartDrawerOverlay").classList.add("hidden");
-      document.body.classList.remove("overflow-hidden");
-    }
-
-    let toastTimer = null;
+    let toastTimer;
     function showToast(msg) {
-      const toast = document.getElementById("toast");
+      const t = document.getElementById("toast");
       document.getElementById("toastMsg").textContent = msg;
-      toast.classList.remove("opacity-0", "translate-y-2");
+      t.classList.remove("opacity-0", "translate-y-2");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add("opacity-0", "translate-y-2");
-      }, 2200);
+      toastTimer = setTimeout(() => t.classList.add("opacity-0", "translate-y-2"), 2000);
     }
 
-    // =========================================================================
-    // GLOBAL EVENT DELEGATION & LISTENERS
-    // =========================================================================
     document.addEventListener("click", function (e) {
-      // 1. Language Switcher
       const langBtn = e.target.closest(".lang-btn");
-      if (langBtn) {
-        setLanguage(langBtn.getAttribute("data-lang"));
-        return;
-      }
+      if (langBtn) return setLanguage(langBtn.getAttribute("data-lang"));
 
-      // 2. Category Filter Tabs
       const catTab = e.target.closest(".cat-tab");
       if (catTab) {
         activeCategory = catTab.getAttribute("data-cat");
         document.querySelectorAll(".cat-tab").forEach(t => {
-          const active = t === catTab;
-          t.className = active
-            ? "cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-cream transition-all"
-            : "cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-espresso hover:bg-espresso/10 transition-all";
+          t.className = t === catTab ? "cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-cream" : "cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-espresso";
         });
-        renderMenu();
-        return;
+        return renderMenu();
       }
 
-      // 3. Cake Size Selector
       const sizeBtn = e.target.closest(".size-select-btn");
       if (sizeBtn) {
-        const pid = sizeBtn.getAttribute("data-product-id");
-        const sz = sizeBtn.getAttribute("data-size").replace("in", '"');
-        selectedSizes[pid] = sz;
-        renderMenu();
-        return;
+        selectedSizes[sizeBtn.getAttribute("data-product-id")] = sizeBtn.getAttribute("data-size").replace("in", '"');
+        return renderMenu();
       }
 
-      // 4. Add to Cart (Menu & Workshops)
       const addBtn = e.target.closest(".add-to-cart-btn");
-      if (addBtn) {
-        addToCart(addBtn.getAttribute("data-id"), addBtn.getAttribute("data-type"));
-        return;
-      }
+      if (addBtn) return addToCart(addBtn.getAttribute("data-id"), addBtn.getAttribute("data-type"));
 
-      // 5. Cart + and - Quantity Buttons (Quote-Safe Event Delegation)
       const qtyBtn = e.target.closest(".cart-qty-btn");
-      if (qtyBtn) {
-        const key = qtyBtn.getAttribute("data-key");
-        const delta = parseInt(qtyBtn.getAttribute("data-delta"), 10);
-        updateQty(key, delta);
-        return;
-      }
+      if (qtyBtn) return updateQty(qtyBtn.getAttribute("data-key"), parseInt(qtyBtn.getAttribute("data-delta"), 10));
     });
 
-    // Drawer & Modal Controls
-    document.getElementById("desktopCartBtn").addEventListener("click", openCartDrawer);
-    document.getElementById("mobileCartBtn").addEventListener("click", openCartDrawer);
-    document.getElementById("closeCartBtn").addEventListener("click", closeCartDrawer);
-    document.getElementById("cartBackdrop").addEventListener("click", closeCartDrawer);
+    document.getElementById("desktopCartBtn").addEventListener("click", () => { document.getElementById("cartDrawerOverlay").classList.remove("hidden"); document.body.classList.add("overflow-hidden"); });
+    document.getElementById("mobileCartBtn").addEventListener("click", () => { document.getElementById("cartDrawerOverlay").classList.remove("hidden"); document.body.classList.add("overflow-hidden"); });
+    document.getElementById("closeCartBtn").addEventListener("click", () => { document.getElementById("cartDrawerOverlay").classList.add("hidden"); document.body.classList.remove("overflow-hidden"); });
+    document.getElementById("cartBackdrop").addEventListener("click", () => { document.getElementById("cartDrawerOverlay").classList.add("hidden"); document.body.classList.remove("overflow-hidden"); });
 
     document.getElementById("btnPickup").addEventListener("click", () => setOrderType("pickup"));
     document.getElementById("btnDelivery").addEventListener("click", () => setOrderType("delivery"));
-
     document.getElementById("radioDuitNow").addEventListener("change", () => setPaymentMethod("duitnow"));
     document.getElementById("radioCounter").addEventListener("change", () => setPaymentMethod("counter"));
-
+    document.getElementById("paidConfirmCheckbox").addEventListener("change", syncReceiptButtonState);
     document.getElementById("completeOrderBtn").addEventListener("click", openOfficialReceipt);
-    document.getElementById("closeReceiptBtn").addEventListener("click", () => {
-      document.getElementById("receiptModal").classList.add("hidden");
-    });
-
+    document.getElementById("closeReceiptBtn").addEventListener("click", () => document.getElementById("receiptModal").classList.add("hidden"));
     document.getElementById("copyTxBtn").addEventListener("click", async () => {
       if (!lastGeneratedReceipt) return;
       await navigator.clipboard.writeText(lastGeneratedReceipt.txId);
       showToast(I18N[currentLang].toast_copied);
     });
-
     document.getElementById("saveReceiptImgBtn").addEventListener("click", saveReceiptAsImage);
     document.getElementById("shareReceiptBtn").addEventListener("click", shareReceipt);
 
-    // Boot App
     applyDeliveryConfig();
     setPaymentMethod("duitnow");
     renderMenu();
